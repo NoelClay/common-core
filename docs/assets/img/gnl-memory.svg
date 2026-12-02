@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="gnlTitle gnlDesc">
+  <title id="gnlTitle">get_next_line memory layout</title>
+  <desc id="gnlDesc">read fills a temporary heap buffer. The line up to the newline is copied into a growing answer buffer. The remainder after the newline is shifted into a static remainder buffer for the next call. The static pointer is freed and set to null at EOF.</desc>
+  <defs>
+    <marker id="gnlArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="gnlArrowMuted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#98a2b3"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.2; }
+    .box-blue { fill: #e8efff; stroke: #1d4ed8; stroke-width: 1.2; }
+    .box-gold { fill: #fffbf2; stroke: #d97706; stroke-width: 1.2; }
+    .box-dark { fill: #0d1526; stroke: #0d1526; }
+    .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #111827; font-weight: 700; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #667085; }
+    .sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #cbd5e1; }
+    .flow { stroke: #1d4ed8; stroke-width: 1.6; fill: none; }
+    .flow-muted { stroke: #98a2b3; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+    .note { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 10px; fill: #667085; }
+    .small { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 9px; fill: #98a2b3; }
+  </style>
+
+  <text x="26" y="30" style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:#667085;letter-spacing:.08em">get_next_line(fd) · three memory spaces</text>
+
+  <!-- read -->
+  <rect class="box" x="24" y="86" width="104" height="66" rx="10"/>
+  <text x="76" y="111" text-anchor="middle" class="label">read(fd)</text>
+  <text x="76" y="129" text-anchor="middle" class="sub">BUFFER_SIZE</text>
+  <text x="76" y="143" text-anchor="middle" class="sub">system call</text>
+
+  <!-- rd_buf -->
+  <rect class="box-blue" x="164" y="76" width="150" height="86" rx="10"/>
+  <text x="239" y="101" text-anchor="middle" class="label">rd_buf</text>
+  <text x="239" y="119" text-anchor="middle" class="sub">temporary heap</text>
+  <text x="239" y="134" text-anchor="middle" class="sub">malloc every call</text>
+  <text x="239" y="149" text-anchor="middle" class="sub">freed before return</text>
+
+  <!-- split -->
+  <rect class="box-dark" x="350" y="86" width="80" height="66" rx="10"/>
+  <text x="390" y="112" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:11px;fill:#ffffff;font-weight:600">\n</text>
+  <text x="390" y="130" text-anchor="middle" class="sub-light">split point</text>
+
+  <!-- ans -->
+  <rect class="box-gold" x="470" y="58" width="146" height="84" rx="10"/>
+  <text x="543" y="82" text-anchor="middle" class="label">ans</text>
+  <text x="543" y="100" text-anchor="middle" class="sub">stack struct</text>
+  <text x="543" y="115" text-anchor="middle" class="sub">str · idx · size</text>
+  <text x="543" y="130" text-anchor="middle" class="sub">returned line</text>
+
+  <!-- rem_buf -->
+  <rect class="box-gold" x="470" y="190" width="146" height="84" rx="10"/>
+  <text x="543" y="214" text-anchor="middle" class="label">rem_buf</text>
+  <text x="543" y="232" text-anchor="middle" class="sub">static char *</text>
+  <text x="543" y="247" text-anchor="middle" class="sub">survives next call</text>
+  <text x="543" y="262" text-anchor="middle" class="sub">remainder after \n</text>
+
+  <!-- doubling -->
+  <rect class="box" x="164" y="210" width="150" height="70" rx="10"/>
+  <text x="239" y="234" text-anchor="middle" class="label">doubling</text>
+  <text x="239" y="252" text-anchor="middle" class="sub">ans.size × 2 when full</text>
+  <text x="239" y="267" text-anchor="middle" class="sub">log₂ allocations</text>
+
+  <!-- arrows -->
+  <path d="M128 119 H160" class="flow" marker-end="url(#gnlArrow)"/>
+  <path d="M314 119 H346" class="flow" marker-end="url(#gnlArrow)"/>
+  <path d="M430 110 C450 110 450 100 466 100" class="flow" marker-end="url(#gnlArrow)"/>
+  <path d="M430 128 C450 128 450 232 466 232" class="flow" marker-end="url(#gnlArrow)"/>
+
+  <!-- cleanup -->
+  <text x="26" y="300" class="note">다음 호출: rem_buf에 남은 데이터를 먼저 ans로 옮깁니다.</text>
+  <text x="26" y="320" class="note">EOF/error: free(rem_buf); rem_buf = NULL; → dangling static pointer를 남기지 않습니다.</text>
+  <text x="26" y="340" class="note">single static remainder = mandatory single-fd implementation.</text>
+</svg>

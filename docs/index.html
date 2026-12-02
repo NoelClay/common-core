@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Namyoung Kim — 42 Common Core Portfolio</title>
+    <meta
+      name="description"
+      content="42 Gyeongsan Common Core Milestone 0–2를 완료한 Namyoung Kim의 C·Unix·알고리즘·그래픽스 포트폴리오. libft부터 so_long까지 실제 점수와 엔지니어링 노트."
+    />
+    <link rel="canonical" href="https://noelclay.github.io/common-core/" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Namyoung Kim — 42 Common Core Portfolio" />
+    <meta
+      property="og:description"
+      content="C, Unix, algorithms, graphics. 42 Gyeongsan Common Core Milestone 0–2, with verified scores and engineering notes."
+    />
+    <meta property="og:url" content="https://noelclay.github.io/common-core/" />
+    <meta property="og:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Namyoung Kim — 42 Common Core Portfolio" />
+    <meta
+      name="twitter:description"
+      content="C, Unix, algorithms, graphics. 42 Gyeongsan Common Core Milestone 0–2."
+    />
+    <meta name="twitter:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script>
+      document.documentElement.classList.remove("no-js");
+      document.documentElement.classList.add("js");
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Namyoung Kim",
+        "alternateName": "namykim",
+        "url": "https://github.com/NoelClay",
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "42 Gyeongsan"
+        },
+        "knowsAbout": [
+          "C",
+          "Unix system programming",
+          "Algorithms",
+          "Computer graphics",
+          "Linux system administration"
+        ]
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">
+          namykim<span class="brand-dot">.</span>
+          <span class="brand-sub">42 Gyeongsan</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="메뉴 열기"
+        >
+          <span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+          <a href="#work">Work</a>
+          <a href="#milestones">Milestones</a>
+          <a href="#skills">Skills</a>
+          <a href="#about">About 42</a>
+          <a
+            class="nav-github"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy" data-reveal>
+            <div class="hero-kicker">
+              <span class="status-pill">Milestone 2 complete</span>
+              <span class="eyebrow">42 Gyeongsan · Common Core</span>
+            </div>
+            <h1>시스템을 이해하고,<br />끝까지 검증하는<br />C 개발자</h1>
+            <p class="hero-lead">
+              libft의 메모리 경계부터 so_long의 그래픽 루프까지. 직접 구현하고,
+              측정하고, 왜 그렇게 동작하는지 설명할 수 있는 코드를 만듭니다.
+            </p>
+            <p class="hero-en">
+              Systems-minded C developer. I build low-level software, measure it,
+              and explain the trade-offs.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#work"
+                >프로젝트 보기 <span class="btn-arrow" aria-hidden="true">↓</span></a
+              >
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/NoelClay"
+                target="_blank"
+                rel="noreferrer"
+                >GitHub <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+
+          <div class="hero-card" data-reveal style="--reveal-delay: 120ms">
+            <div class="terminal-bar" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>namykim@42</em>
+            </div>
+            <div class="hero-card-body">
+              <p class="hero-card-label">Common Core / Milestone 02</p>
+              <div class="hero-big-score">
+                <strong>3</strong>
+                <span>milestones<br />completed</span>
+              </div>
+              <div class="hero-score-list">
+                <div class="hero-score-row">
+                  <span>push_swap</span><b>125 / 100</b>
+                </div>
+                <div class="hero-score-row">
+                  <span>born2beroot</span><b>125 / 100</b>
+                </div>
+                <div class="hero-score-row">
+                  <span>so_long</span><b>100 / 100</b>
+                </div>
+                <div class="hero-score-row">
+                  <span>Exam Rank 02</span><b>100 / 100</b>
+                </div>
+              </div>
+              <p class="hero-term">
+                $ ./so_long maps/simple.ber<span class="cursor" aria-hidden="true"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" aria-label="요약 지표">
+        <div class="container">
+          <div class="proof" data-reveal>
+            <div class="proof-item">
+              <span class="proof-value">7</span>
+              <span class="proof-label">Projects completed</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-value">3</span>
+              <span class="proof-label">Milestones</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-value">2<span class="unit">×</span></span>
+              <span class="proof-label">125 / 100 scores</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-value">100</span>
+              <span class="proof-label">Exam Rank 02</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-head-copy">
+              <span class="eyebrow">01 / Selected work</span>
+              <h2 class="section-title">말보다 코드와 결과로.</h2>
+              <p class="section-desc">
+                알고리즘, 그래픽스, Unix 프로세스. 서로 다른 문제를 같은 원칙으로
+                풀었습니다. 각 카드는 실제 점수와 검증 결과로 이어집니다.
+              </p>
+            </div>
+            <a class="section-link" href="#milestones">전체 프로젝트 보기 →</a>
+          </div>
+
+          <div class="project-grid">
+            <a class="project-card" href="projects/push_swap.html" data-reveal>
+              <div class="project-card-media">
+                <img
+                  src="assets/img/push-swap-benchmark.svg"
+                  alt="push_swap 100개와 500개 입력의 평균 명령어 수를 보여주는 막대 그래프"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-card-body">
+                <div class="project-card-topline">
+                  <span class="project-index">01 / Algorithms</span>
+                  <span class="score-badge">125<small>/100</small></span>
+                </div>
+                <h3>push_swap</h3>
+                <p>
+                  두 개의 스택과 제한된 연산으로 최소에 가까운 정렬 경로를 찾는
+                  프로젝트. 500개 입력 평균 5,102개 명령, checker 전 회차 OK.
+                </p>
+                <div class="tag-row">
+                  <span class="tag">C</span>
+                  <span class="tag">Deque</span>
+                  <span class="tag">Turk</span>
+                </div>
+                <div class="project-card-footer">
+                  <span class="mono muted">2026.10.23</span>
+                  <span class="card-arrow">Case study →</span>
+                </div>
+              </div>
+            </a>
+
+            <a
+              class="project-card"
+              href="projects/so_long.html"
+              data-reveal
+              style="--reveal-delay: 70ms"
+            >
+              <div class="project-card-media is-pixel">
+                <img
+                  src="assets/img/so-long-preview.png"
+                  alt="so_long의 실제 32×32 타일과 맵으로 구성한 정적 프리뷰"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-card-body">
+                <div class="project-card-topline">
+                  <span class="project-index">02 / Graphics</span>
+                  <span class="score-badge">100<small>/100</small></span>
+                </div>
+                <h3>so_long</h3>
+                <p>
+                  MiniLibX로 만든 2D 탈출 게임. BFS로 경로를 검증하고, 32×32 XPM
+                  타일을 직접 렌더링합니다.
+                </p>
+                <div class="tag-row">
+                  <span class="tag">C</span>
+                  <span class="tag">MiniLibX</span>
+                  <span class="tag">BFS</span>
+                </div>
+                <div class="project-card-footer">
+                  <span class="mono muted">2026.11.01</span>
+                  <span class="card-arrow">Case study →</span>
+                </div>
+              </div>
+            </a>
+
+            <a
+              class="project-card"
+              href="projects/pipex.html"
+              data-reveal
+              style="--reveal-delay: 140ms"
+            >
+              <div class="project-card-media">
+                <img
+                  src="assets/img/pipex-pipeline.svg"
+                  alt="infile에서 child 1, pipe, child 2를 거쳐 outfile로 이어지는 파일 디스크립터 흐름"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project-card-body">
+                <div class="project-card-topline">
+                  <span class="project-index">03 / Unix</span>
+                  <span class="score-badge">100<small>/100</small></span>
+                </div>
+                <h3>pipex</h3>
+                <p>
+                  fork, pipe, dup2, execve로 shell의 파이프라인과 리다이렉션을
+                  재현. FD 수명과 종료 코드를 직접 다룹니다.
+                </p>
+                <div class="tag-row">
+                  <span class="tag">C</span>
+                  <span class="tag">Unix</span>
+                  <span class="tag">Processes</span>
+                </div>
+                <div class="project-card-footer">
+                  <span class="mono muted">2026.10.30</span>
+                  <span class="card-arrow">Case study →</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="milestones">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-head-copy">
+              <span class="eyebrow">02 / Milestones</span>
+              <h2 class="section-title">0에서 2까지, 순서대로.</h2>
+              <p class="section-desc">
+                42 Common Core는 이전 프로젝트의 결과물을 다음 프로젝트의
+                도구로 씁니다. 각 점수와 완료일은 42 intra에서 확인한 값입니다.
+              </p>
+            </div>
+            <span class="mono muted">2026.12.02 기준</span>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-group" data-reveal>
+              <div class="timeline-head">
+                <span class="timeline-kicker">Milestone 0</span>
+                <h3 class="timeline-title">Foundations</h3>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <div class="timeline-items">
+                <a class="timeline-item" href="projects/libft.html">
+                  <span class="timeline-item-name"
+                    ><strong>libft</strong
+                    ><span>나만의 C 표준 라이브러리, 43개 함수</span></span
+                  >
+                  <span class="timeline-date">2026.02.10</span>
+                  <span class="timeline-score">100 / 100</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="timeline-group" data-reveal>
+              <div class="timeline-head">
+                <span class="timeline-kicker">Milestone 1</span>
+                <h3 class="timeline-title">Unix & C fundamentals</h3>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <div class="timeline-items">
+                <a class="timeline-item" href="projects/get_next_line.html">
+                  <span class="timeline-item-name"
+                    ><strong>get_next_line</strong
+                    ><span>fd에서 한 줄씩, static remainder</span></span
+                  >
+                  <span class="timeline-date">2026.06.20</span>
+                  <span class="timeline-score">100 / 100</span>
+                </a>
+                <a class="timeline-item" href="projects/ft_printf.html">
+                  <span class="timeline-item-name"
+                    ><strong>ft_printf</strong
+                    ><span>가변 인자와 format specifier</span></span
+                  >
+                  <span class="timeline-date">2026.06.23</span>
+                  <span class="timeline-score">100 / 100</span>
+                </a>
+                <a class="timeline-item" href="projects/born2beroot.html">
+                  <span class="timeline-item-name"
+                    ><strong>born2beroot</strong
+                    ><span>Debian VM, LVM, SSH, UFW</span></span
+                  >
+                  <span class="timeline-date">2026.06.23</span>
+                  <span class="timeline-score">125 / 100</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="timeline-group" data-reveal>
+              <div class="timeline-head">
+                <span class="timeline-kicker">Exam</span>
+                <h3 class="timeline-title">Exam Rank 02</h3>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <div class="timeline-items">
+                <div class="timeline-item is-static">
+                  <span class="timeline-item-name"
+                    ><strong>Exam Rank 02</strong
+                    ><span>제한 시간 안에 직접 푸는 알고리즘 시험</span></span
+                  >
+                  <span class="timeline-date">2026.07.02</span>
+                  <span class="timeline-score">100 / 100</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-group" data-reveal>
+              <div class="timeline-head">
+                <span class="timeline-kicker">Milestone 2</span>
+                <h3 class="timeline-title">Algorithms, processes, graphics</h3>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <div class="timeline-items">
+                <a class="timeline-item" href="projects/push_swap.html">
+                  <span class="timeline-item-name"
+                    ><strong>push_swap</strong
+                    ><span>두 스택, 제한된 연산, 최소 명령</span></span
+                  >
+                  <span class="timeline-date">2026.10.23</span>
+                  <span class="timeline-score">125 / 100</span>
+                </a>
+                <a class="timeline-item" href="projects/pipex.html">
+                  <span class="timeline-item-name"
+                    ><strong>pipex</strong
+                    ><span>fork, pipe, dup2, execve</span></span
+                  >
+                  <span class="timeline-date">2026.10.30</span>
+                  <span class="timeline-score">100 / 100</span>
+                </a>
+                <a class="timeline-item" href="projects/so_long.html">
+                  <span class="timeline-item-name"
+                    ><strong>so_long</strong
+                    ><span>MiniLibX 2D 탈출 게임</span></span
+                  >
+                  <span class="timeline-date">2026.11.01</span>
+                  <span class="timeline-score">100 / 100</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="timeline-group is-planned" data-reveal>
+              <div class="timeline-head">
+                <span class="timeline-kicker">Milestone 3</span>
+                <h3 class="timeline-title">Next: minishell, philosophers</h3>
+                <span class="timeline-status">Planned</span>
+              </div>
+              <div class="timeline-items">
+                <div class="timeline-item is-static">
+                  <span class="timeline-item-name"
+                    ><strong>minishell</strong
+                    ><span>나만의 shell, process와 pipe</span></span
+                  >
+                  <span class="timeline-date">—</span>
+                  <span class="timeline-score muted">Next</span>
+                </div>
+                <div class="timeline-item is-static">
+                  <span class="timeline-item-name"
+                    ><strong>philosophers</strong
+                    ><span>thread와 mutex, dining philosophers</span></span
+                  >
+                  <span class="timeline-date">—</span>
+                  <span class="timeline-score muted">Next</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-head-copy">
+              <span class="eyebrow">03 / Skills</span>
+              <h2 class="section-title">프로젝트가 증명하는 것.</h2>
+              <p class="section-desc">
+                “C를 안다”가 아니라, 메모리와 프로세스를 직접 다루고 결과를
+                검증한 경험입니다.
+              </p>
+            </div>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-card" data-reveal>
+              <span class="skill-code">C</span>
+              <h3>Memory & data structures</h3>
+              <p>
+                포인터, malloc/free, 2D 배열, 연결 리스트, deque. 할당 실패와
+                경계 조건을 코드에 명시합니다.
+              </p>
+            </article>
+            <article class="skill-card" data-reveal style="--reveal-delay: 50ms">
+              <span class="skill-code">UNIX</span>
+              <h3>Processes & file descriptors</h3>
+              <p>
+                fork, execve, pipe, dup2, waitpid. FD 참조 카운트와 deadlock을
+                이해하고 닫는 순서를 설계합니다.
+              </p>
+            </article>
+            <article class="skill-card" data-reveal style="--reveal-delay: 100ms">
+              <span class="skill-code">ALGO</span>
+              <h3>Algorithms & cost</h3>
+              <p>
+                Turk algorithm, greedy cost, BFS. 정답 여부뿐 아니라 명령어 수와
+                탐색 복잡도를 측정합니다.
+              </p>
+            </article>
+            <article class="skill-card" data-reveal>
+              <span class="skill-code">GFX</span>
+              <h3>Graphics & events</h3>
+              <p>
+                MiniLibX, X11 event hook, XPM texture. 입력 이벤트와 렌더링
+                생명주기를 하나의 상태 구조체로 관리합니다.
+              </p>
+            </article>
+            <article class="skill-card" data-reveal style="--reveal-delay: 50ms">
+              <span class="skill-code">SYS</span>
+              <h3>Linux administration</h3>
+              <p>
+                Debian VM, LVM, SSH, UFW, sudo 정책, cron monitoring. 서버를
+                세우고 최소 권한으로 조이는 작업을 했습니다.
+              </p>
+            </article>
+            <article class="skill-card" data-reveal style="--reveal-delay: 100ms">
+              <span class="skill-code">VERIFY</span>
+              <h3>Measure & document</h3>
+              <p>
+                Norminette, Valgrind, 자체 비교 스크립트, README와 방어 노트.
+                결과를 재현할 수 있게 기록합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="principles-title">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-head-copy">
+              <span class="eyebrow">04 / How I work</span>
+              <h2 class="section-title" id="principles-title">세 가지 원칙.</h2>
+            </div>
+          </div>
+          <div class="principles" data-reveal>
+            <article class="principle">
+              <span class="principle-num">01 / MEASURE</span>
+              <h3>감으로 최적화하지 않는다.</h3>
+              <p>
+                push_swap은 100개·500개 입력을 반복 실행해 평균 명령어 수를
+                측정했습니다. 500개 20회 평균 5,102개, checker 전 회차 OK.
+              </p>
+            </article>
+            <article class="principle">
+              <span class="principle-num">02 / DEFEND</span>
+              <h3>경계에서 먼저 막는다.</h3>
+              <p>
+                so_long은 맵의 직사각형·외곽 벽·문자 개수·도달 가능성을 먼저
+                검증합니다. pipex는 사용하지 않는 FD를 닫아 deadlock을 막습니다.
+              </p>
+            </article>
+            <article class="principle">
+              <span class="principle-num">03 / EXPLAIN</span>
+              <h3>코드만으로 설명되게 만든다.</h3>
+              <p>
+                함수 이름, 좌표계, 에러 경로를 일관되게 정리하고 README와 방어
+                노트에 남깁니다. 평가에서 “왜 이렇게 했는지”를 바로 답할 수
+                있어야 합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="about-42" data-reveal>
+            <div>
+              <span class="eyebrow">05 / About 42</span>
+              <h2>42를 모르는 분께.</h2>
+              <p>
+                42는 교수도 강의도 없이, 프로젝트와 동료 평가로 배우는
+                학교입니다. Common Core는 0부터 6까지의 마일스톤으로 구성되고,
+                각 프로젝트는 이전 프로젝트의 결과물을 도구로 다시 사용합니다.
+              </p>
+              <p>
+                점수 <strong>100</strong>은 필수 요구사항 통과,
+                <strong>125</strong>는 보너스까지 통과를 뜻합니다. Moulinette는
+                자동 테스트를, peer evaluation은 동료가 코드와 방어를 직접
+                확인합니다.
+              </p>
+            </div>
+            <div>
+              <div class="about-facts">
+                <div class="about-fact">
+                  <strong>Campus</strong>
+                  42 Gyeongsan
+                </div>
+                <div class="about-fact">
+                  <strong>Current</strong>
+                  Milestone 2 complete
+                </div>
+                <div class="about-fact">
+                  <strong>Next</strong>
+                  Milestone 3 · minishell
+                </div>
+                <div class="about-fact">
+                  <strong>Grade</strong>
+                  Cadet
+                </div>
+              </div>
+              <p style="margin-top: 18px; font-size: 0.84rem; color: var(--muted)">
+                프로젝트 점수와 완료일은 2026년 12월 2일 기준 42 intra에서
+                확인했습니다. 상세 데이터는 저장소의 검증 스냅샷에 남겨
+                두었습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight" id="contact" aria-label="연락">
+        <div class="container">
+          <div class="contact" data-reveal>
+            <div class="contact-copy">
+              <span class="eyebrow">06 / Contact</span>
+              <h2>코드와 판단 과정을 함께 보고 싶다면.</h2>
+              <p>
+                모든 프로젝트 소스는 private입니다. 인터뷰나 평가에서 전체 코드,
+                설계 결정, 디버깅 과정을 함께 설명할 수 있습니다. GitHub로
+                연락해 주세요.
+              </p>
+              <div class="contact-actions">
+                <a
+                  class="btn btn-primary"
+                  href="https://github.com/NoelClay"
+                  target="_blank"
+                  rel="noreferrer"
+                  >GitHub에서 보기 <span aria-hidden="true">↗</span></a
+                >
+                <a class="btn btn-secondary" href="#work">프로젝트 다시 보기</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">
+          © <span data-year>2026</span> Namyoung Kim · 42 Gyeongsan Common Core
+        </p>
+        <div class="footer-links">
+          <a href="https://github.com/NoelClay" target="_blank" rel="noreferrer"
+            >GitHub ↗</a
+          >
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>

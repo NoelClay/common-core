@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>libft — 42 Common Core | Namyoung Kim</title>
+    <meta name="description" content="C 표준 라이브러리의 핵심 동작을 직접 구현한 42 libft 프로젝트. 43개 함수, memmove overlap, split/list allocation failure, Makefile. 100/100." />
+    <link rel="canonical" href="https://noelclay.github.io/common-core/projects/libft.html" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="libft — 42 Common Core | Namyoung Kim" />
+    <meta property="og:description" content="C 표준 라이브러리의 핵심 동작을 직접 구현한 42 libft 프로젝트. 43개 함수, memmove overlap, split/list allocation failure, Makefile. 100/100." />
+    <meta property="og:url" content="https://noelclay.github.io/common-core/projects/libft.html" />
+    <meta property="og:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="libft — 42 Common Core | Namyoung Kim" />
+    <meta name="twitter:description" content="C 표준 라이브러리의 핵심 동작을 직접 구현한 42 libft 프로젝트. 43개 함수, memmove overlap, split/list allocation failure, Makefile. 100/100." />
+    <meta name="twitter:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <script>
+      document.documentElement.classList.remove("no-js");
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">
+          namykim<span class="brand-dot">.</span>
+          <span class="brand-sub">42 Gyeongsan</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="메뉴 열기"
+        >
+          <span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#milestones">Milestones</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#about">About 42</a>
+          <a
+            class="nav-github"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <section class="project-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <a href="../index.html#milestones">Milestone 0</a>
+            <span>/</span>
+            <span aria-current="page">libft</span>
+          </nav>
+          <h1 class="project-title">libft</h1>
+          <p class="project-subtitle">C 표준 라이브러리를 직접 구현하며, 메모리와 문자열의 경계를 익힌 프로젝트.</p>
+          <div class="project-meta">
+            <span class="meta-chip"><strong>Milestone</strong> Milestone 0</span>
+            <span class="meta-chip is-score"><strong>Score</strong> 100 / 100</span>
+            <span class="meta-chip"><strong>Completed</strong> 2026.02.10</span>
+            <span class="meta-chip"><strong>Stack</strong> C · Make</span>
+            <span class="meta-chip"><strong>Source</strong> Private</span>
+          </div>
+        </div>
+      </section>
+      <div class="container project-layout">
+        <article class="project-article">
+          <div class="summary-box">
+            <span class="eyebrow">30-second summary</span>
+            <ul class="summary-list">
+            <li><b>Problem</b><span>libc 함수를 그대로 쓰지 않고, 호출자가 기대하는 동작 계약을 직접 구현해야 합니다.</span></li>
+            <li><b>Approach</b><span>43개 함수를 libc·유틸리티·연결 리스트로 나누고, overlap·할당 실패·경계 조건을 코드에 명시했습니다.</span></li>
+            <li><b>Result</b><span>42 평가 100/100. 이후 ft_printf, push_swap, pipex, so_long이 같은 libft.a를 링크했습니다.</span></li>
+            </ul>
+          </div>
+
+
+          <h2 id="context">이 프로젝트는</h2>
+          <p>
+            libft는 42 Common Core의 첫 프로젝트입니다. C 표준 라이브러리가
+            제공하는 문자열·메모리·변환 함수를 직접 구현하고, 하나의 정적
+            라이브러리(<code>libft.a</code>)로 묶습니다. 이후 ft_printf,
+            push_swap, pipex, so_long이 같은 라이브러리를 링크해 재사용합니다.
+          </p>
+          <p>
+            단순히 “동작하는 함수”를 만드는 것이 아니라, <strong>호출자가
+            기대하는 계약</strong>을 지키는 것이 목표였습니다. NULL 입력, size 0,
+            겹치는 메모리, 할당 실패처럼 실제 호출에서 문제가 되는 경계를
+            코드에 명시했습니다.
+          </p>
+
+          <h2 id="built">내가 구현한 것</h2>
+          <ul>
+            <li>
+              <strong>Part 1 — libc 23개:</strong> 문자 분류, 문자열 길이·복사·
+              비교·검색, 메모리 설정·복사·비교, atoi, calloc, strdup.
+            </li>
+            <li>
+              <strong>Part 2 — 유틸리티 11개:</strong> substr, strjoin, strtrim,
+              split, itoa, strmapi, striteri, putchar/putstr/putendl/putnbr_fd.
+            </li>
+            <li>
+              <strong>Part 3 — 연결 리스트 9개:</strong> <code>t_list</code> 기반
+              lstnew, add_front/back, size, last, delone, clear, iter, map.
+            </li>
+            <li>
+              <strong>Makefile:</strong> 오브젝트 파일 의존성, <code>clean</code>,
+              <code>fclean</code>, <code>re</code>, <code>-Wall -Wextra
+              -Werror</code>.
+            </li>
+          </ul>
+
+          <h2 id="decisions">핵심 엔지니어링 결정</h2>
+          <div class="decision">
+            <span class="decision-label">Decision 01</span>
+            <h3>겹치는 메모리는 복사 방향을 먼저 정한다</h3>
+            <p>
+              <code>ft_memmove</code>는 원본과 목적지가 겹칠 수 있습니다.
+              목적지가 원본보다 뒤에 있으면 뒤에서 앞으로, 아니면 앞에서 뒤로
+              복사합니다. 방향을 고정하면 아직 읽지 않은 바이트를 먼저 덮어써
+              데이터가 깨집니다.
+            </p>
+          </div>
+          <div class="decision">
+            <span class="decision-label">Decision 02</span>
+            <h3>중간 할당 실패가 전체를 오염시키지 않게</h3>
+            <p>
+              <code>ft_split</code>은 문자열 배열을 만드는 도중 malloc이
+              실패하면 지금까지 만든 문자열과 배열을 모두 해제합니다.
+              <code>ft_lstmap</code>도 새 노드 생성이 실패하면 기존 리스트를
+              정리합니다. 성공 경로뿐 아니라 실패 경로에서도 자원이 남지 않게
+              만들었습니다.
+            </p>
+          </div>
+          <div class="decision">
+            <span class="decision-label">Decision 03</span>
+            <h3>strlcpy / strlcat의 반환값은 “하려던 길이”</h3>
+            <p>
+              size가 0이면 아무것도 쓰지 않고, size가 1 이상이면 항상 NUL로
+              끝냅니다. 반환값은 복사하려고 했던 전체 길이입니다. 호출자가
+              잘림 여부를 판단하려면 이 계약이 정확해야 합니다.
+            </p>
+          </div>
+
+          <figure class="diagram">
+            <img
+              src="../assets/img/libft-map.svg"
+              alt="libft의 Part 1, Part 2, Part 3가 libft.a로 묶이는 구조"
+              width="640"
+              height="360"
+              loading="lazy"
+            />
+            <figcaption>
+              43개 함수를 세 파트로 나누고 하나의 정적 라이브러리로 묶었습니다.
+            </figcaption>
+          </figure>
+
+          <h2 id="verification">검증</h2>
+          <div class="verification-grid">
+            <div class="verification-card">
+              <strong>100 / 100</strong><span>42 평가 · 2026.02.10</span>
+            </div>
+            <div class="verification-card">
+              <strong>43</strong><span>구현한 함수 수</span>
+            </div>
+            <div class="verification-card">
+              <strong>-Werror</strong><span>경고를 에러로 처리</span>
+            </div>
+          </div>
+          <p>
+            README 기준으로 Norminette를 통과했고, Valgrind로 누수를
+            확인했습니다. 이후 프로젝트에서 <code>libft.a</code>를 그대로
+            링크해 사용했습니다.
+          </p>
+
+          <h2 id="learned">배운 점 / 다음 개선</h2>
+          <ul>
+            <li>API 계약(반환값, NUL 종료, size 의미)을 먼저 읽고 구현하는 습관.</li>
+            <li>할당 실패와 부분 초기화를 고려한 자원 정리 순서.</li>
+            <li>다음 개선: 경계값 fuzz 테스트와 sanitizer 기반 검증 추가.</li>
+          </ul>
+
+
+        <section class="source-note">
+          <h2>소스 코드</h2>
+          <p>
+            전체 구현은 private 저장소에 있습니다. 인터뷰나 평가에서 코드 구조,
+            디버깅 과정, 방어 포인트를 함께 설명할 수 있습니다.
+          </p>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub로 연락 <span aria-hidden="true">↗</span></a
+          >
+        </section>
+
+          <nav class="pager" aria-label="프로젝트 이동">
+            <a href="../index.html#milestones">
+              <small>← Previous</small>
+              <strong>Milestone 0</strong>
+            </a>
+            <a class="is-next" href="ft_printf.html">
+              <small>Next →</small>
+              <strong>ft_printf</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="project-aside">
+          <nav class="toc" aria-label="페이지 목차">
+            <p class="toc-title">On this page</p>
+            <ul>
+              <li><a href="#context">이 프로젝트는</a></li>
+              <li><a href="#built">내가 구현한 것</a></li>
+              <li><a href="#decisions">핵심 엔지니어링 결정</a></li>
+              <li><a href="#verification">검증</a></li>
+              <li><a href="#learned">배운 점 / 다음 개선</a></li>
+            </ul>
+          </nav>
+
+        <div class="aside-note">
+          <strong>검증 기준</strong><br />
+          점수·완료일: 2026.12.02 42 intra.<br />
+          구현 설명: 로컬 private 저장소의 코드와 테스트.
+        </div>
+
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">
+          © <span data-year>2026</span> Namyoung Kim · 42 Gyeongsan Common Core
+        </p>
+        <div class="footer-links">
+          <a href="../index.html#work">All projects</a>
+          <a href="https://github.com/NoelClay" target="_blank" rel="noreferrer"
+            >GitHub ↗</a
+          >
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="slTitle slDesc">
+  <title id="slTitle">so_long module flow</title>
+  <desc id="slDesc">main validates the map through file_to_map, map_chck_rule, and map_chck_path, then initializes textures and the window, starts the MiniLibX loop, renders tiles, handles key events, and tears resources down in reverse order.</desc>
+  <defs>
+    <marker id="slArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.2; }
+    .box-blue { fill: #e8efff; stroke: #1d4ed8; stroke-width: 1.2; }
+    .box-dark { fill: #0d1526; stroke: #0d1526; }
+    .box-gold { fill: #fffbf2; stroke: #d97706; stroke-width: 1.2; }
+    .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 11px; fill: #111827; font-weight: 700; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8px; fill: #667085; }
+    .sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8px; fill: #cbd5e1; }
+    .flow { stroke: #1d4ed8; stroke-width: 1.5; fill: none; }
+    .note { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 9.5px; fill: #667085; }
+  </style>
+
+  <text x="24" y="28" style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:#667085;letter-spacing:.08em">so_long · init → loop → teardown</text>
+
+  <!-- top flow -->
+  <rect class="box" x="24" y="54" width="92" height="52" rx="9"/>
+  <text x="70" y="76" text-anchor="middle" class="label">main</text>
+  <text x="70" y="92" text-anchor="middle" class="sub">argc / .ber</text>
+
+  <rect class="box-blue" x="142" y="54" width="132" height="52" rx="9"/>
+  <text x="208" y="76" text-anchor="middle" class="label">validate map</text>
+  <text x="208" y="92" text-anchor="middle" class="sub">parse · rules · BFS</text>
+
+  <rect class="box-blue" x="300" y="54" width="112" height="52" rx="9"/>
+  <text x="356" y="76" text-anchor="middle" class="label">init_game</text>
+  <text x="356" y="92" text-anchor="middle" class="sub">mlx · textures</text>
+
+  <rect class="box-dark" x="438" y="54" width="92" height="52" rx="9"/>
+  <text x="484" y="76" text-anchor="middle" style="font-family:'Pretendard',sans-serif;font-size:11px;fill:#fff;font-weight:700">mlx_loop</text>
+  <text x="484" y="92" text-anchor="middle" class="sub-light">hooks</text>
+
+  <path d="M116 80 H138" class="flow" marker-end="url(#slArrow)"/>
+  <path d="M274 80 H296" class="flow" marker-end="url(#slArrow)"/>
+  <path d="M412 80 H434" class="flow" marker-end="url(#slArrow)"/>
+
+  <!-- modules -->
+  <rect class="box" x="24" y="146" width="170" height="64" rx="9"/>
+  <text x="40" y="168" class="label">file_to_map.c</text>
+  <text x="40" y="184" class="sub">get_next_line · .ber check</text>
+  <text x="40" y="198" class="sub">NULL-terminated 2D map</text>
+
+  <rect class="box" x="24" y="226" width="170" height="64" rx="9"/>
+  <text x="40" y="248" class="label">map_chck_rule.c</text>
+  <text x="40" y="264" class="sub">rectangle · walls</text>
+  <text x="40" y="278" class="sub">P / E / C counts</text>
+
+  <rect class="box" x="218" y="146" width="170" height="64" rx="9"/>
+  <text x="234" y="168" class="label">map_chck_path.c</text>
+  <text x="234" y="184" class="sub">BFS queue on heap</text>
+  <text x="234" y="198" class="sub">copy map · reach C/E</text>
+
+  <rect class="box" x="218" y="226" width="170" height="64" rx="9"/>
+  <text x="234" y="248" class="label">texture_manager.c</text>
+  <text x="234" y="264" class="sub">5 XPM · 32×32 check</text>
+  <text x="234" y="278" class="sub">destroy on mismatch</text>
+
+  <rect class="box" x="412" y="146" width="204" height="64" rx="9"/>
+  <text x="428" y="168" class="label">render.c</text>
+  <text x="428" y="184" class="sub">floor → wall / E / C</text>
+  <text x="428" y="198" class="sub">player overlay · per tile</text>
+
+  <rect class="box" x="412" y="226" width="204" height="64" rx="9"/>
+  <text x="428" y="248" class="label">key_press.c</text>
+  <text x="428" y="264" class="sub">WASD · ESC · move count</text>
+  <text x="428" y="278" class="sub">collect · exit condition</text>
+
+  <!-- arrows from modules to stages -->
+  <path d="M109 146 V110" class="flow" marker-end="url(#slArrow)"/>
+  <path d="M109 226 V146" class="flow" marker-end="url(#slArrow)"/>
+  <path d="M303 146 V110" class="flow" marker-end="url(#slArrow)"/>
+  <path d="M303 226 V146" class="flow" marker-end="url(#slArrow)"/>
+  <path d="M514 146 V110" class="flow" marker-end="url(#slArrow)"/>
+  <path d="M514 226 V146" class="flow" marker-end="url(#slArrow)"/>
+
+  <text x="24" y="326" class="note">teardown: destroy textures → window → display → free(map), in reverse order of creation.</text>
+  <text x="24" y="342" class="note">no globals: all state lives in one t_game passed through the mlx_hook void *param.</text>
+</svg>

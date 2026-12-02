@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="pfTitle pfDesc">
+  <title id="pfTitle">ft_printf specifier dispatch flow</title>
+  <desc id="pfDesc">The format string is scanned. Literal runs are written directly. A percent sign dispatches on the next character to one of nine specifiers: c, s, p, d, i, u, x, X, or percent. The writer returns a length that is added to the total.</desc>
+  <defs>
+    <marker id="pfArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.2; }
+    .box-blue { fill: #e8efff; stroke: #1d4ed8; stroke-width: 1.2; }
+    .box-dark { fill: #0d1526; stroke: #0d1526; }
+    .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #111827; font-weight: 700; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #667085; }
+    .sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #cbd5e1; }
+    .flow { stroke: #1d4ed8; stroke-width: 1.6; fill: none; }
+    .chip { fill: #f8fafc; stroke: #d0d5dd; stroke-width: 1; }
+    .chip-text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; fill: #1d4ed8; font-weight: 600; }
+    .note { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 10px; fill: #667085; }
+  </style>
+
+  <text x="26" y="30" style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:#667085;letter-spacing:.08em">ft_printf(format, ...) · specifier-only parser</text>
+
+  <!-- format -->
+  <rect class="box" x="24" y="80" width="112" height="62" rx="10"/>
+  <text x="80" y="105" text-anchor="middle" class="label">format</text>
+  <text x="80" y="123" text-anchor="middle" class="sub">scan characters</text>
+
+  <!-- literal -->
+  <rect class="box" x="172" y="80" width="112" height="62" rx="10"/>
+  <text x="228" y="105" text-anchor="middle" class="label">literal run</text>
+  <text x="228" y="123" text-anchor="middle" class="sub">write(1, ...)</text>
+
+  <!-- percent -->
+  <rect class="box-dark" x="320" y="80" width="104" height="62" rx="10"/>
+  <text x="372" y="105" text-anchor="middle" style="font-family:'JetBrains Mono',monospace;font-size:16px;fill:#ffffff;font-weight:600">%</text>
+  <text x="372" y="123" text-anchor="middle" class="sub-light">next char?</text>
+
+  <!-- dispatch -->
+  <rect class="box-blue" x="460" y="62" width="150" height="98" rx="12"/>
+  <text x="535" y="86" text-anchor="middle" class="label">dispatch</text>
+  <text x="535" y="104" text-anchor="middle" class="sub">va_arg per specifier</text>
+  <text x="535" y="119" text-anchor="middle" class="sub">write + return length</text>
+  <text x="535" y="134" text-anchor="middle" class="sub">total += length</text>
+
+  <!-- arrows -->
+  <path d="M136 111 H168" class="flow" marker-end="url(#pfArrow)"/>
+  <path d="M284 111 H316" class="flow" marker-end="url(#pfArrow)"/>
+  <path d="M424 111 H456" class="flow" marker-end="url(#pfArrow)"/>
+
+  <!-- specifier chips -->
+  <text x="36" y="206" class="label">supported specifiers</text>
+  <g>
+    <rect class="chip" x="36" y="222" width="46" height="34" rx="7"/>
+    <text x="59" y="244" text-anchor="middle" class="chip-text">%c</text>
+    <rect class="chip" x="90" y="222" width="46" height="34" rx="7"/>
+    <text x="113" y="244" text-anchor="middle" class="chip-text">%s</text>
+    <rect class="chip" x="144" y="222" width="46" height="34" rx="7"/>
+    <text x="167" y="244" text-anchor="middle" class="chip-text">%p</text>
+    <rect class="chip" x="198" y="222" width="46" height="34" rx="7"/>
+    <text x="221" y="244" text-anchor="middle" class="chip-text">%d</text>
+    <rect class="chip" x="252" y="222" width="46" height="34" rx="7"/>
+    <text x="275" y="244" text-anchor="middle" class="chip-text">%i</text>
+    <rect class="chip" x="306" y="222" width="46" height="34" rx="7"/>
+    <text x="329" y="244" text-anchor="middle" class="chip-text">%u</text>
+    <rect class="chip" x="360" y="222" width="46" height="34" rx="7"/>
+    <text x="383" y="244" text-anchor="middle" class="chip-text">%x</text>
+    <rect class="chip" x="414" y="222" width="46" height="34" rx="7"/>
+    <text x="437" y="244" text-anchor="middle" class="chip-text">%X</text>
+    <rect class="chip" x="468" y="222" width="46" height="34" rx="7"/>
+    <text x="491" y="244" text-anchor="middle" class="chip-text">%%</text>
+  </g>
+
+  <!-- not implemented -->
+  <rect x="36" y="282" width="560" height="44" rx="8" fill="#fffbf2" stroke="#f2d8a8"/>
+  <text x="50" y="300" class="note"><tspan style="font-weight:700;fill:#a15c07">Not in the evaluated version:</tspan> flags, width, precision.</text>
+  <text x="50" y="316" class="note">이 페이지는 실제 코드가 지원하는 범위만 설명하고, 나머지는 “다음 개선”으로 표시합니다.</text>
+</svg>

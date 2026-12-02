@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="psTitle psDesc">
+  <title id="psTitle">push_swap operation counts</title>
+  <desc id="psDesc">For 100 numbers, 40 runs averaged 564 operations, with a minimum of 525 and maximum of 635. For 500 numbers, 20 runs averaged 5,102 operations, with a minimum of 4,814 and maximum of 5,363. The checker returned OK for all 60 runs.</desc>
+  <style>
+    .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #667085; }
+    .value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; fill: #111827; font-weight: 600; }
+    .title { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 14px; fill: #111827; font-weight: 700; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9px; fill: #98a2b3; letter-spacing: .08em; }
+    .grid { stroke: #e4e7ec; stroke-width: 1; }
+    .axis { stroke: #d0d5dd; stroke-width: 1; }
+  </style>
+
+  <text x="32" y="30" class="title">operations per input</text>
+  <text x="32" y="48" class="sub">MEASURED 2026.12.02 · CHECKER OK 60/60</text>
+
+  <!-- Panel 1: n = 100, scale 0..800 -->
+  <text x="44" y="82" class="title">n = 100</text>
+  <text x="44" y="98" class="label">40 runs</text>
+  <g>
+    <line x1="54" y1="120" x2="54" y2="270" class="axis"/>
+    <line x1="54" y1="270" x2="286" y2="270" class="axis"/>
+    <line x1="54" y1="232.5" x2="286" y2="232.5" class="grid"/>
+    <line x1="54" y1="195" x2="286" y2="195" class="grid"/>
+    <line x1="54" y1="157.5" x2="286" y2="157.5" class="grid"/>
+    <line x1="54" y1="120" x2="286" y2="120" class="grid"/>
+    <text x="20" y="273" class="sub">0</text>
+    <text x="14" y="235.5" class="sub">200</text>
+    <text x="14" y="198" class="sub">400</text>
+    <text x="14" y="160.5" class="sub">600</text>
+    <text x="14" y="123" class="sub">800</text>
+
+    <rect x="76" y="171.6" width="44" height="98.4" rx="4" fill="#bfdbfe"/>
+    <text x="98" y="163.6" class="value" text-anchor="middle">525</text>
+    <text x="98" y="288" class="label" text-anchor="middle">MIN</text>
+
+    <rect x="140" y="164.3" width="44" height="105.7" rx="4" fill="#1d4ed8"/>
+    <text x="162" y="156.3" class="value" text-anchor="middle">564</text>
+    <text x="162" y="288" class="label" text-anchor="middle">AVG</text>
+
+    <rect x="204" y="150.9" width="44" height="119.1" rx="4" fill="#bfdbfe"/>
+    <text x="226" y="142.9" class="value" text-anchor="middle">635</text>
+    <text x="226" y="288" class="label" text-anchor="middle">MAX</text>
+  </g>
+
+  <!-- Panel 2: n = 500, scale 0..6000 -->
+  <text x="354" y="82" class="title">n = 500</text>
+  <text x="354" y="98" class="label">20 runs</text>
+  <g>
+    <line x1="364" y1="120" x2="364" y2="270" class="axis"/>
+    <line x1="364" y1="270" x2="596" y2="270" class="axis"/>
+    <line x1="364" y1="232.5" x2="596" y2="232.5" class="grid"/>
+    <line x1="364" y1="195" x2="596" y2="195" class="grid"/>
+    <line x1="364" y1="157.5" x2="596" y2="157.5" class="grid"/>
+    <line x1="364" y1="120" x2="596" y2="120" class="grid"/>
+    <text x="330" y="273" class="sub">0</text>
+    <text x="316" y="235.5" class="sub">1,500</text>
+    <text x="316" y="198" class="sub">3,000</text>
+    <text x="316" y="160.5" class="sub">4,500</text>
+    <text x="316" y="123" class="sub">6,000</text>
+
+    <rect x="386" y="149.7" width="44" height="120.3" rx="4" fill="#bfdbfe"/>
+    <text x="408" y="141.7" class="value" text-anchor="middle">4,814</text>
+    <text x="408" y="288" class="label" text-anchor="middle">MIN</text>
+
+    <rect x="450" y="142.5" width="44" height="127.5" rx="4" fill="#1d4ed8"/>
+    <text x="472" y="134.5" class="value" text-anchor="middle">5,102</text>
+    <text x="472" y="288" class="label" text-anchor="middle">AVG</text>
+
+    <rect x="514" y="135.9" width="44" height="134.1" rx="4" fill="#bfdbfe"/>
+    <text x="536" y="127.9" class="value" text-anchor="middle">5,363</text>
+    <text x="536" y="288" class="label" text-anchor="middle">MAX</text>
+  </g>
+
+  <text x="32" y="334" class="sub">SOURCE: LOCAL BUILD · RANDOM UNIQUE INTEGERS · CHECKER BONUS</text>
+</svg>

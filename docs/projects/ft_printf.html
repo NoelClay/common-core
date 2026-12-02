@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ft_printf — 42 Common Core | Namyoung Kim</title>
+    <meta name="description" content="가변 인자와 format specifier를 직접 파싱해 printf를 재구현한 42 프로젝트. %c %s %p %d %i %u %x %X %%. 100/100." />
+    <link rel="canonical" href="https://noelclay.github.io/common-core/projects/ft_printf.html" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="ft_printf — 42 Common Core | Namyoung Kim" />
+    <meta property="og:description" content="가변 인자와 format specifier를 직접 파싱해 printf를 재구현한 42 프로젝트. %c %s %p %d %i %u %x %X %%. 100/100." />
+    <meta property="og:url" content="https://noelclay.github.io/common-core/projects/ft_printf.html" />
+    <meta property="og:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ft_printf — 42 Common Core | Namyoung Kim" />
+    <meta name="twitter:description" content="가변 인자와 format specifier를 직접 파싱해 printf를 재구현한 42 프로젝트. %c %s %p %d %i %u %x %X %%. 100/100." />
+    <meta name="twitter:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <script>
+      document.documentElement.classList.remove("no-js");
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">
+          namykim<span class="brand-dot">.</span>
+          <span class="brand-sub">42 Gyeongsan</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="메뉴 열기"
+        >
+          <span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#milestones">Milestones</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#about">About 42</a>
+          <a
+            class="nav-github"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <section class="project-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <a href="../index.html#milestones">Milestone 1</a>
+            <span>/</span>
+            <span aria-current="page">ft_printf</span>
+          </nav>
+          <h1 class="project-title">ft_printf</h1>
+          <p class="project-subtitle">가변 인자와 format specifier를 직접 파싱해 printf를 재구현한 프로젝트.</p>
+          <div class="project-meta">
+            <span class="meta-chip"><strong>Milestone</strong> Milestone 1</span>
+            <span class="meta-chip is-score"><strong>Score</strong> 100 / 100</span>
+            <span class="meta-chip"><strong>Completed</strong> 2026.06.23</span>
+            <span class="meta-chip"><strong>Stack</strong> C · libft · stdarg</span>
+            <span class="meta-chip"><strong>Source</strong> Private</span>
+          </div>
+        </div>
+      </section>
+      <div class="container project-layout">
+        <article class="project-article">
+          <div class="summary-box">
+            <span class="eyebrow">30-second summary</span>
+            <ul class="summary-list">
+            <li><b>Problem</b><span>printf의 가변 인자 소비, 포맷 문자열 파싱, 출력 길이 반환을 모두 재현해야 합니다.</span></li>
+            <li><b>Approach</b><span>%를 기준으로 리터럴과 변환을 분리하고, specifier별 writer가 실제 출력 길이를 반환하게 했습니다.</span></li>
+            <li><b>Result</b><span>42 평가 100/100. 지원 범위는 specifier-only이며 flags/width/precision은 다음 개선으로 남겼습니다.</span></li>
+            </ul>
+          </div>
+
+
+          <h2 id="context">이 프로젝트는</h2>
+          <p>
+            <code>printf</code>는 가변 인자를 받아 포맷 문자열에 따라 출력하고,
+            출력한 문자 수를 반환합니다. ft_printf는 이 동작을 직접
+            재구현합니다. 42 평가 범위는 <strong>format specifier 처리</strong>와
+            <strong>반환값</strong>이며, flags/width/precision은 포함하지
+            않습니다.
+          </p>
+          <p>
+            libft를 링크해 문자열·정수 출력 함수를 재사용했습니다. “printf와
+            같은 결과”뿐 아니라 “printf와 같은 길이를 반환하는가”를 함께
+            확인하는 것이 핵심이었습니다.
+          </p>
+
+          <h2 id="built">내가 구현한 것</h2>
+          <ul>
+            <li>
+              <strong>지원 specifier:</strong> <code>%c</code>, <code>%s</code>,
+              <code>%p</code>, <code>%d</code>, <code>%i</code>,
+              <code>%u</code>, <code>%x</code>, <code>%X</code>,
+              <code>%%</code>.
+            </li>
+            <li>
+              <strong>포맷 스캔:</strong> 리터럴 구간을 모아 한 번에 쓰고,
+              <code>%</code>를 만나면 다음 문자로 변환 함수를 선택합니다.
+            </li>
+            <li>
+              <strong>정수·포인터 writer:</strong> 부호 있는 10진수, unsigned,
+              소문자/대문자 hex, 포인터 주소를 각각 처리합니다.
+            </li>
+            <li>
+              <strong>반환값:</strong> 리터럴 길이 + 변환 길이를 누적하고,
+              <code>INT_MAX</code> 초과나 write 실패 시 <code>-1</code>을
+              반환합니다.
+            </li>
+          </ul>
+
+          <h2 id="decisions">핵심 엔지니어링 결정</h2>
+          <div class="decision">
+            <span class="decision-label">Decision 01</span>
+            <h3>리터럴은 한 번에, 변환은 specifier 단위로</h3>
+            <p>
+              포맷 문자열을 한 글자씩 write하면 시스템 콜이 너무 많아집니다.
+              <code>%</code>를 만날 때까지의 리터럴 구간을 모아 한 번에 쓰고,
+              변환 결과만 별도로 출력했습니다.
+            </p>
+          </div>
+          <div class="decision">
+            <span class="decision-label">Decision 02</span>
+            <h3>va_list는 specifier가 타입을 결정한다</h3>
+            <p>
+              <code>%c</code>는 int, <code>%s</code>는 char *, <code>%p</code>는
+              void *, <code>%u</code>/<code>%x</code>는 unsigned int로
+              <code>va_arg</code>를 호출합니다. 잘못된 타입으로 읽으면 그
+              뒤의 인자까지 밀리므로, dispatch를 한 곳에 모아 순서를
+              고정했습니다.
+            </p>
+          </div>
+          <div class="decision">
+            <span class="decision-label">Decision 03</span>
+            <h3>출력 결과와 반환값을 같은 경로에서 센다</h3>
+            <p>
+              변환 함수가 실제로 쓴 길이를 반환하고, 상위 루틴이 이를 누적합니다.
+              write 실패나 <code>INT_MAX</code> 초과는 즉시 <code>-1</code>로
+              전파해 “출력은 됐는데 반환값이 틀린” 상태를 만들지 않습니다.
+            </p>
+          </div>
+
+          <div class="callout">
+            <strong>지원 범위:</strong> 이 평가본은 specifier-only 파서입니다.
+            flags, width, precision, <code>%f</code>는 구현되어 있지 않습니다.
+            다음 개선은 포맷 상태 머신을 추가해 이들을 확장하는 것입니다.
+          </div>
+
+          <figure class="diagram">
+            <img
+              src="../assets/img/ft-printf-flow.svg"
+              alt="포맷 문자열에서 리터럴과 % specifier를 분리해 writer로 보내는 흐름"
+              width="640"
+              height="360"
+              loading="lazy"
+            />
+            <figcaption>
+              리터럴과 변환을 분리하고, specifier별 writer가 길이를 반환합니다.
+            </figcaption>
+          </figure>
+
+          <h2 id="verification">검증</h2>
+          <div class="verification-grid">
+            <div class="verification-card">
+              <strong>100 / 100</strong><span>42 평가 · 2026.06.23</span>
+            </div>
+            <div class="verification-card">
+              <strong>9</strong><span>지원 specifier</span>
+            </div>
+            <div class="verification-card">
+              <strong>libft</strong><span>직접 만든 라이브러리와 링크</span>
+            </div>
+          </div>
+          <p>
+            테스트 코드에서 <code>printf</code>와 <code>ft_printf</code>의
+            출력 문자열과 반환 길이를 나란히 비교했습니다. 포인터·hex·unsigned
+            경계값을 포함해 확인했습니다.
+          </p>
+
+          <h2 id="learned">배운 점 / 다음 개선</h2>
+          <ul>
+            <li>가변 인자 ABI와 <code>va_list</code> 소비 순서.</li>
+            <li>포맷 문자열을 “리터럴 + 변환”으로 나누는 파서 사고.</li>
+            <li>다음 개선: flags/width/precision 상태 머신, <code>%f</code>.</li>
+          </ul>
+
+
+        <section class="source-note">
+          <h2>소스 코드</h2>
+          <p>
+            전체 구현은 private 저장소에 있습니다. 인터뷰나 평가에서 코드 구조,
+            디버깅 과정, 방어 포인트를 함께 설명할 수 있습니다.
+          </p>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub로 연락 <span aria-hidden="true">↗</span></a
+          >
+        </section>
+
+          <nav class="pager" aria-label="프로젝트 이동">
+            <a href="libft.html">
+              <small>← Previous</small>
+              <strong>libft</strong>
+            </a>
+            <a class="is-next" href="get_next_line.html">
+              <small>Next →</small>
+              <strong>get_next_line</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="project-aside">
+          <nav class="toc" aria-label="페이지 목차">
+            <p class="toc-title">On this page</p>
+            <ul>
+              <li><a href="#context">이 프로젝트는</a></li>
+              <li><a href="#built">내가 구현한 것</a></li>
+              <li><a href="#decisions">핵심 엔지니어링 결정</a></li>
+              <li><a href="#verification">검증</a></li>
+              <li><a href="#learned">배운 점 / 다음 개선</a></li>
+            </ul>
+          </nav>
+
+        <div class="aside-note">
+          <strong>검증 기준</strong><br />
+          점수·완료일: 2026.12.02 42 intra.<br />
+          구현 설명: 로컬 private 저장소의 코드와 테스트.
+        </div>
+
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">
+          © <span data-year>2026</span> Namyoung Kim · 42 Gyeongsan Common Core
+        </p>
+        <div class="footer-links">
+          <a href="../index.html#work">All projects</a>
+          <a href="https://github.com/NoelClay" target="_blank" rel="noreferrer"
+            >GitHub ↗</a
+          >
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

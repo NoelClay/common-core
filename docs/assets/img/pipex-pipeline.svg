@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="pxTitle pxDesc">
+  <title id="pxTitle">pipex file descriptor pipeline</title>
+  <desc id="pxDesc">infile is opened and duplicated to stdin for child one. Child one writes stdout into a pipe. Child two reads the pipe into stdin and writes stdout to outfile. The parent closes both unused pipe ends and waits for both children.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrowMuted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#98a2b3"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.2; }
+    .box-accent { fill: #e8efff; stroke: #1d4ed8; stroke-width: 1.2; }
+    .box-dark { fill: #0d1526; stroke: #0d1526; }
+    .box-label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #111827; font-weight: 700; }
+    .box-sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #667085; }
+    .box-sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #cbd5e1; }
+    .flow { stroke: #1d4ed8; stroke-width: 1.6; fill: none; }
+    .flow-muted { stroke: #98a2b3; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+    .note { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 10px; fill: #667085; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9px; fill: #1d4ed8; }
+  </style>
+
+  <text x="28" y="30" style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:#667085;letter-spacing:.08em">./pipex infile "cmd1" "cmd2" outfile</text>
+
+  <!-- infile -->
+  <rect class="box" x="26" y="92" width="92" height="58" rx="10"/>
+  <text x="72" y="116" text-anchor="middle" class="box-label">infile</text>
+  <text x="72" y="134" text-anchor="middle" class="box-sub">fd 3 · read</text>
+
+  <!-- child 1 -->
+  <rect class="box-accent" x="162" y="76" width="126" height="90" rx="12"/>
+  <text x="225" y="102" text-anchor="middle" class="box-label">child 1</text>
+  <text x="225" y="119" text-anchor="middle" class="box-sub">cmd1</text>
+  <text x="225" y="136" text-anchor="middle" class="box-sub">stdin 0 ← infile</text>
+  <text x="225" y="151" text-anchor="middle" class="box-sub">stdout 1 → pipe</text>
+
+  <!-- pipe -->
+  <rect class="box-dark" x="328" y="86" width="86" height="70" rx="12"/>
+  <text x="371" y="111" text-anchor="middle" style="font-family:'Pretendard',sans-serif;font-size:12px;fill:#ffffff;font-weight:700">pipe</text>
+  <text x="371" y="128" text-anchor="middle" class="box-sub-light">64 KB</text>
+  <text x="371" y="143" text-anchor="middle" class="box-sub-light">read / write</text>
+
+  <!-- child 2 -->
+  <rect class="box-accent" x="452" y="76" width="126" height="90" rx="12"/>
+  <text x="515" y="102" text-anchor="middle" class="box-label">child 2</text>
+  <text x="515" y="119" text-anchor="middle" class="box-sub">cmd2</text>
+  <text x="515" y="136" text-anchor="middle" class="box-sub">stdin 0 ← pipe</text>
+  <text x="515" y="151" text-anchor="middle" class="box-sub">stdout 1 → outfile</text>
+
+  <!-- outfile -->
+  <rect class="box" x="586" y="92" width="44" height="58" rx="8"/>
+  <text x="608" y="114" text-anchor="middle" class="box-label" style="font-size:10px">outfile</text>
+  <text x="608" y="130" text-anchor="middle" class="box-sub">fd 4 · write</text>
+
+  <!-- arrows -->
+  <path d="M118 121 H158" class="flow" marker-end="url(#arrow)"/>
+  <path d="M288 121 H324" class="flow" marker-end="url(#arrow)"/>
+  <path d="M414 121 H448" class="flow" marker-end="url(#arrow)"/>
+  <path d="M578 121 H582" class="flow" marker-end="url(#arrow)"/>
+
+  <text x="138" y="112" class="mono">open</text>
+  <text x="296" y="112" class="mono">write</text>
+  <text x="424" y="112" class="mono">read</text>
+  <text x="562" y="84" class="mono">creat</text>
+
+  <!-- dup2 labels -->
+  <text x="176" y="188" class="mono">dup2(infd, 0)</text>
+  <text x="176" y="202" class="mono">dup2(pipefd[1], 1)</text>
+  <text x="466" y="188" class="mono">dup2(pipefd[0], 0)</text>
+  <text x="466" y="202" class="mono">dup2(outfd, 1)</text>
+
+  <!-- parent -->
+  <rect class="box" x="162" y="244" width="300" height="58" rx="10"/>
+  <text x="312" y="267" text-anchor="middle" class="box-label">parent</text>
+  <text x="312" y="286" text-anchor="middle" class="box-sub">close(pipefd[0]) · close(pipefd[1]) · waitpid()</text>
+
+  <path d="M312 244 V218" class="flow-muted" marker-end="url(#arrowMuted)"/>
+  <text x="322" y="234" class="note">waits, but closes its own pipe ends first</text>
+
+  <text x="28" y="336" class="note">child 1과 child 2는 동시에 실행됩니다. 사용하지 않는 pipe 끝을 닫지 않으면 read가 EOF를 기다리며 멈출 수 있습니다.</text>
+</svg>

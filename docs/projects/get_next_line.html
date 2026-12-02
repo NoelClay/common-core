@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>get_next_line — 42 Common Core | Namyoung Kim</title>
+    <meta name="description" content="fd에서 한 줄씩 안전하게 읽는 get_next_line. static remainder, BUFFER_SIZE, doubling, dangling pointer cleanup. 100/100." />
+    <link rel="canonical" href="https://noelclay.github.io/common-core/projects/get_next_line.html" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="get_next_line — 42 Common Core | Namyoung Kim" />
+    <meta property="og:description" content="fd에서 한 줄씩 안전하게 읽는 get_next_line. static remainder, BUFFER_SIZE, doubling, dangling pointer cleanup. 100/100." />
+    <meta property="og:url" content="https://noelclay.github.io/common-core/projects/get_next_line.html" />
+    <meta property="og:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="get_next_line — 42 Common Core | Namyoung Kim" />
+    <meta name="twitter:description" content="fd에서 한 줄씩 안전하게 읽는 get_next_line. static remainder, BUFFER_SIZE, doubling, dangling pointer cleanup. 100/100." />
+    <meta name="twitter:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <script>
+      document.documentElement.classList.remove("no-js");
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">
+          namykim<span class="brand-dot">.</span>
+          <span class="brand-sub">42 Gyeongsan</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="메뉴 열기"
+        >
+          <span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#milestones">Milestones</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#about">About 42</a>
+          <a
+            class="nav-github"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <section class="project-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <a href="../index.html#milestones">Milestone 1</a>
+            <span>/</span>
+            <span aria-current="page">get_next_line</span>
+          </nav>
+          <h1 class="project-title">get_next_line</h1>
+          <p class="project-subtitle">fd에서 한 줄씩 안전하게 읽어오는 함수. static remainder와 doubling을 직접 설계했습니다.</p>
+          <div class="project-meta">
+            <span class="meta-chip"><strong>Milestone</strong> Milestone 1</span>
+            <span class="meta-chip is-score"><strong>Score</strong> 100 / 100</span>
+            <span class="meta-chip"><strong>Completed</strong> 2026.06.20</span>
+            <span class="meta-chip"><strong>Stack</strong> C · read · static</span>
+            <span class="meta-chip"><strong>Source</strong> Private</span>
+          </div>
+        </div>
+      </section>
+      <div class="container project-layout">
+        <article class="project-article">
+          <div class="summary-box">
+            <span class="eyebrow">30-second summary</span>
+            <ul class="summary-list">
+            <li><b>Problem</b><span>read()는 줄 경계를 보장하지 않으므로, 다음 호출을 위해 남은 데이터를 보존해야 합니다.</span></li>
+            <li><b>Approach</b><span>rd_buf(임시), rem_buf(static), ans(스택 메타데이터 + 힙 문자열)로 역할을 분리하고 doubling으로 확장했습니다.</span></li>
+            <li><b>Result</b><span>42 평가 100/100. mandatory single-fd 구현이며, 다중 fd bonus는 포함하지 않았습니다.</span></li>
+            </ul>
+          </div>
+
+
+          <h2 id="context">이 프로젝트는</h2>
+          <p>
+            <code>read()</code>는 “한 줄”을 보장하지 않습니다. 원하는 줄보다
+            많이 읽을 수도 있고, <code>BUFFER_SIZE</code>만큼만 읽을 수도
+            있습니다. get_next_line은 파일 디스크립터에서 정확히 한 줄씩
+            반환하고, 다음 호출을 위해 남은 데이터를 보존하는 함수입니다.
+          </p>
+          <p>
+            42 평가 범위는 <strong>mandatory single-fd</strong>입니다. 여러
+            fd를 동시에 처리하는 bonus는 이 평가본에 포함되어 있지 않습니다.
+          </p>
+
+          <h2 id="built">내가 구현한 것</h2>
+          <ul>
+            <li>
+              <strong><code>t_ans</code>:</strong> 반환할 문자열 포인터
+              (<code>str</code>), 현재 길이(<code>idx</code>), 할당 용량
+              (<code>size</code>)을 담는 스택 구조체.
+            </li>
+            <li>
+              <strong><code>rd_buf</code>:</strong> <code>read()</code>가
+              <code>BUFFER_SIZE</code>만큼 담는 임시 힙 버퍼. 호출이 끝나면
+              해제합니다.
+            </li>
+            <li>
+              <strong><code>rem_buf</code>:</strong> <code>\n</code> 이후
+              남은 데이터를 다음 호출까지 보관하는 <code>static char *</code>.
+            </li>
+            <li>
+              <strong>Doubling:</strong> 줄이 길어지면 <code>ans.size * 2</code>로
+              재할당해 <code>O(N²)</code> 복사와 잦은 단편화를 줄입니다.
+            </li>
+            <li>
+              <strong>정리:</strong> EOF/에러 시 <code>free(rem_buf)</code> 후
+              <code>rem_buf = NULL</code>로 dangling static pointer를
+              제거합니다.
+            </li>
+          </ul>
+
+          <h2 id="decisions">핵심 엔지니어링 결정</h2>
+          <div class="decision">
+            <span class="decision-label">Decision 01</span>
+            <h3>세 공간의 책임을 분리한다</h3>
+            <p>
+              <code>rd_buf</code>는 “방금 읽은 덩어리”, <code>rem_buf</code>는
+              “다음 호출로 넘길 찌꺼기”, <code>ans</code>는 “이번에 반환할
+              줄”입니다. 하나의 버퍼에 모두 넣으면 줄 경계와 수명이 섞여
+              디버깅이 어려워집니다.
+            </p>
+          </div>
+          <div class="decision">
+            <span class="decision-label">Decision 02</span>
+            <h3>2배 확장으로 재할당 횟수를 줄인다</h3>
+            <p>
+              <code>BUFFER_SIZE</code>가 10인데 줄이 10,000자라면, 10바이트씩
+              늘리는 방식은 <code>O(N²)</code> 복사와 잦은 malloc/free를
+              만듭니다. C++ vector처럼 용량을 2배로 늘려 할당 횟수를
+              <code>log₂N</code> 수준으로 줄였습니다.
+            </p>
+          </div>
+          <div class="decision">
+            <span class="decision-label">Decision 03</span>
+            <h3>남은 데이터는 왼쪽으로 제자리 이동</h3>
+            <p>
+              <code>\n</code>을 찾으면 그 직후부터의 바이트를
+              <code>rem_buf[0]</code>으로 덮어쓰고 NUL을 붙입니다. 왼쪽으로
+              복사하는 이동은 아직 읽지 않은 데이터를 덮어쓰지 않으므로
+              안전합니다.
+            </p>
+          </div>
+
+          <figure class="diagram">
+            <img
+              src="../assets/img/gnl-memory.svg"
+              alt="read 버퍼, static remainder 버퍼, ans 구조체의 역할과 데이터 흐름"
+              width="640"
+              height="360"
+              loading="lazy"
+            />
+            <figcaption>
+              임시 버퍼·정적 remainder·반환 구조체를 분리해 줄 경계를
+              보존합니다.
+            </figcaption>
+          </figure>
+
+          <h2 id="verification">검증</h2>
+          <div class="verification-grid">
+            <div class="verification-card">
+              <strong>100 / 100</strong><span>42 평가 · 2026.06.20</span>
+            </div>
+            <div class="verification-card">
+              <strong>120</strong><span>기본 BUFFER_SIZE</span>
+            </div>
+            <div class="verification-card">
+              <strong>static</strong><span>호출 간 remainder 보존</span>
+            </div>
+          </div>
+          <p>
+            <code>-D BUFFER_SIZE=…</code>로 버퍼 크기를 바꿔 컴파일하고,
+            EOF·빈 파일·개행만 있는 파일·긴 줄을 확인했습니다. free 이후
+            static 포인터를 NULL로 되돌려 후속 호출에서의 segfault를
+            방지했습니다.
+          </p>
+
+          <h2 id="learned">배운 점 / 다음 개선</h2>
+          <ul>
+            <li>static 변수의 수명과 “free 후 NULL”의 필요성.</li>
+            <li>read()의 반환값·EOF·에러를 구분하는 파일 I/O 사고.</li>
+            <li>다음 개선: 다중 fd를 위한 per-fd remainder 관리(bonus).</li>
+          </ul>
+
+
+        <section class="source-note">
+          <h2>소스 코드</h2>
+          <p>
+            전체 구현은 private 저장소에 있습니다. 인터뷰나 평가에서 코드 구조,
+            디버깅 과정, 방어 포인트를 함께 설명할 수 있습니다.
+          </p>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub로 연락 <span aria-hidden="true">↗</span></a
+          >
+        </section>
+
+          <nav class="pager" aria-label="프로젝트 이동">
+            <a href="ft_printf.html">
+              <small>← Previous</small>
+              <strong>ft_printf</strong>
+            </a>
+            <a class="is-next" href="born2beroot.html">
+              <small>Next →</small>
+              <strong>born2beroot</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="project-aside">
+          <nav class="toc" aria-label="페이지 목차">
+            <p class="toc-title">On this page</p>
+            <ul>
+              <li><a href="#context">이 프로젝트는</a></li>
+              <li><a href="#built">내가 구현한 것</a></li>
+              <li><a href="#decisions">핵심 엔지니어링 결정</a></li>
+              <li><a href="#verification">검증</a></li>
+              <li><a href="#learned">배운 점 / 다음 개선</a></li>
+            </ul>
+          </nav>
+
+        <div class="aside-note">
+          <strong>검증 기준</strong><br />
+          점수·완료일: 2026.12.02 42 intra.<br />
+          구현 설명: 로컬 private 저장소의 코드와 테스트.
+        </div>
+
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">
+          © <span data-year>2026</span> Namyoung Kim · 42 Gyeongsan Common Core
+        </p>
+        <div class="footer-links">
+          <a href="../index.html#work">All projects</a>
+          <a href="https://github.com/NoelClay" target="_blank" rel="noreferrer"
+            >GitHub ↗</a
+          >
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

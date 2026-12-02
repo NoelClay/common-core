@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>push_swap — 42 Common Core | Namyoung Kim</title>
+    <meta name="description" content="두 스택과 제한된 연산으로 최소 명령 정렬을 구현한 42 push_swap. deque, Turk algorithm, checker bonus, 500개 평균 5,102 명령. 125/100." />
+    <link rel="canonical" href="https://noelclay.github.io/common-core/projects/push_swap.html" />
+    <meta name="theme-color" content="#f7f6f2" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="push_swap — 42 Common Core | Namyoung Kim" />
+    <meta property="og:description" content="두 스택과 제한된 연산으로 최소 명령 정렬을 구현한 42 push_swap. deque, Turk algorithm, checker bonus, 500개 평균 5,102 명령. 125/100." />
+    <meta property="og:url" content="https://noelclay.github.io/common-core/projects/push_swap.html" />
+    <meta property="og:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="push_swap — 42 Common Core | Namyoung Kim" />
+    <meta name="twitter:description" content="두 스택과 제한된 연산으로 최소 명령 정렬을 구현한 42 push_swap. deque, Turk algorithm, checker bonus, 500개 평균 5,102 명령. 125/100." />
+    <meta name="twitter:image" content="https://noelclay.github.io/common-core/assets/img/og-image.png" />
+
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <script>
+      document.documentElement.classList.remove("no-js");
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../index.html">
+          namykim<span class="brand-dot">.</span>
+          <span class="brand-sub">42 Gyeongsan</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="메뉴 열기"
+        >
+          <span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="주요 메뉴">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#milestones">Milestones</a>
+          <a href="../index.html#skills">Skills</a>
+          <a href="../index.html#about">About 42</a>
+          <a
+            class="nav-github"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+
+      <section class="project-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span>/</span>
+            <a href="../index.html#milestones">Milestone 2</a>
+            <span>/</span>
+            <span aria-current="page">push_swap</span>
+          </nav>
+          <h1 class="project-title">push_swap</h1>
+          <p class="project-subtitle">두 스택과 11개 연산으로 숫자를 정렬하되, 출력 명령어 수를 최소화하는 프로젝트.</p>
+          <div class="project-meta">
+            <span class="meta-chip"><strong>Milestone</strong> Milestone 2</span>
+            <span class="meta-chip is-score"><strong>Score</strong> 125 / 100</span>
+            <span class="meta-chip"><strong>Completed</strong> 2026.10.23</span>
+            <span class="meta-chip"><strong>Stack</strong> C · Algorithms · Deque</span>
+            <span class="meta-chip"><strong>Source</strong> Private</span>
+          </div>
+        </div>
+      </section>
+      <div class="container project-layout">
+        <article class="project-article">
+          <div class="summary-box">
+            <span class="eyebrow">30-second summary</span>
+            <ul class="summary-list">
+            <li><b>Problem</b><span>제한된 연산으로 정렬하고, 평가 기준인 출력 명령어 수를 최소화해야 합니다.</span></li>
+            <li><b>Approach</b><span>원형 양방향 deque, Turk algorithm, 회전 비용 계산, rr/rrr 결합, checker bonus를 구현했습니다.</span></li>
+            <li><b>Result</b><span>42 평가 125/100. 500개 입력 20회 평균 5,102개 명령, checker 60/60 OK.</span></li>
+            </ul>
+          </div>
+
+
+          <h2 id="context">이 프로젝트는</h2>
+          <p>
+            push_swap은 두 개의 스택(A, B)과 제한된 11개 연산만으로 숫자를
+            오름차순 정렬하는 프로그램입니다. 정렬 결과 자체보다 <strong>출력한
+            명령어의 총개수</strong>가 평가를 결정합니다. 내부 실행 속도는
+            중요하지 않지만, 더 적은 명령을 찾는 계산은 정확해야 합니다.
+          </p>
+          <p>
+            사용할 수 있는 연산은 <code>sa/sb/ss</code>, <code>pa/pb</code>,
+            <code>ra/rb/rr</code>, <code>rra/rrb/rrr</code>입니다. 각 연산은
+            스택의 위/아래에서 O(1)에 가깝게 동작해야 하므로, 내부 자료구조를
+            원형 양방향 리스트 기반 deque로 구현했습니다.
+          </p>
+
+          <h2 id="built">내가 구현한 것</h2>
+          <ul>
+            <li>
+              <strong>Deque:</strong> head/tail/size를 가진 원형 양방향
+              리스트. 양 끝 push/pop/rotate를 O(1)로 처리합니다.
+            </li>
+            <li>
+              <strong>Input validation:</strong> 공백 분리, 정수 변환,
+              <code>INT_MIN/INT_MAX</code> 범위, 중복 검사. 실패 시
+              <code>Error</code>와 종료 코드 1.
+            </li>
+            <li>
+              <strong>Turk algorithm:</strong> A에 3개만 남을 때까지 B로
+              내리면서 B를 내림차순으로 유지하고, 다시 A로 옮깁니다.
+            </li>
+            <li>
+              <strong>Cost calculation:</strong> 각 A 노드의 B 내 목표 위치를
+              찾고, 회전 방향·횟수를 비교해 가장 싼 이동을 선택합니다.
+              같은 방향이면 <code>rr</code>/<code>rrr</code>로 회전을
+              합칩니다.
+            </li>
+            <li>
+              <strong>Checker bonus:</strong> 출력된 명령을 읽어 실제로
+              정렬되는지 검증하는 프로그램.
+            </li>
+          </ul>
+
+          <h2 id="decisions">핵심 엔지니어링 결정</h2>
+          <div class="decision">
+            <span class="decision-label">Decision 01</span>
+            <h3>배열이 아니라 deque</h3>
+            <p>
+              스택이라고 부르지만 <code>ra</code>/<code>rra</code>는 양 끝에서
+              회전합니다. 배열로 구현하면 회전마다 O(N) 이동이 필요합니다.
+              원형 양방향 리스트는 포인터 교체만으로 양 끝 연산을 처리합니다.
+            </p>
+          </div>
+          <div class="decision">
+            <span class="decision-label">Decision 02</span>
+            <h3>A에 3개만 남기고, B는 내림차순으로</h3>
+            <p>
+              3개는 <code>sort_three</code>로 끝낼 수 있고, B를 내림차순으로
+              유지하면 A로 되돌릴 때 목표 위치가 단순해집니다. 작은 문제로
+              줄인 뒤, 각 단계에서 가장 싼 이동을 고르는 구조입니다.
+            </p>
+          </div>
+          <div class="decision">
+            <span class="decision-label">Decision 03</span>
+            <h3>비용은 “회전 횟수”로 비교한다</h3>
+            <p>
+              A와 B의 회전 방향이 같으면 더 큰 쪽 횟수만큼, 다르면 두 횟수의
+              합만큼 비용이 듭니다. 이 비용을 모든 후보에 대해 계산해 최소를
+              선택하고, 같은 방향 회전은 <code>rr</code>/<code>rrr</code>로
+              묶습니다.
+            </p>
+          </div>
+
+          <figure class="diagram">
+            <img
+              src="../assets/img/push-swap-benchmark.svg"
+              alt="100개와 500개 입력의 최소·평균·최대 명령어 수 막대 그래프"
+              width="640"
+              height="360"
+              loading="lazy"
+            />
+            <figcaption>
+              2026.12.02 로컬 빌드에서 측정한 명령어 수. 60회 모두 checker가
+              OK를 반환했습니다.
+            </figcaption>
+          </figure>
+
+          <h2 id="verification">검증</h2>
+          <div class="verification-grid">
+            <div class="verification-card">
+              <strong>125 / 100</strong><span>42 평가 · 2026.10.23</span>
+            </div>
+            <div class="verification-card">
+              <strong>564</strong><span>100개 평균 명령 (40회)</span>
+            </div>
+            <div class="verification-card">
+              <strong>5,102</strong><span>500개 평균 명령 (20회)</span>
+            </div>
+          </div>
+          <p>
+            100개 입력은 최소 525 · 최대 635, 500개 입력은 최소 4,814 · 최대
+            5,363이었습니다. 각 회차의 출력을 <code>checker</code>에 넣어
+            <code>OK</code>를 확인했고, 60회 모두 실패가 없었습니다.
+          </p>
+
+          <h2 id="learned">배운 점 / 다음 개선</h2>
+          <ul>
+            <li>자료구조 선택이 연산 수와 코드 복잡도에 직접 영향을 준다.</li>
+            <li>“정답”보다 “더 적은 비용의 정답”을 측정하는 습관.</li>
+            <li>다음 개선: 입력 분포별 벤치마크와 시각화 도구 추가.</li>
+          </ul>
+
+
+        <section class="source-note">
+          <h2>소스 코드</h2>
+          <p>
+            전체 구현은 private 저장소에 있습니다. 인터뷰나 평가에서 코드 구조,
+            디버깅 과정, 방어 포인트를 함께 설명할 수 있습니다.
+          </p>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/NoelClay"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub로 연락 <span aria-hidden="true">↗</span></a
+          >
+        </section>
+
+          <nav class="pager" aria-label="프로젝트 이동">
+            <a href="born2beroot.html">
+              <small>← Previous</small>
+              <strong>born2beroot</strong>
+            </a>
+            <a class="is-next" href="pipex.html">
+              <small>Next →</small>
+              <strong>pipex</strong>
+            </a>
+          </nav>
+        </article>
+
+        <aside class="project-aside">
+          <nav class="toc" aria-label="페이지 목차">
+            <p class="toc-title">On this page</p>
+            <ul>
+              <li><a href="#context">이 프로젝트는</a></li>
+              <li><a href="#built">내가 구현한 것</a></li>
+              <li><a href="#decisions">핵심 엔지니어링 결정</a></li>
+              <li><a href="#verification">검증</a></li>
+              <li><a href="#learned">배운 점 / 다음 개선</a></li>
+            </ul>
+          </nav>
+
+        <div class="aside-note">
+          <strong>검증 기준</strong><br />
+          점수·완료일: 2026.12.02 42 intra.<br />
+          구현 설명: 로컬 private 저장소의 코드와 테스트.
+        </div>
+
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note">
+          © <span data-year>2026</span> Namyoung Kim · 42 Gyeongsan Common Core
+        </p>
+        <div class="footer-links">
+          <a href="../index.html#work">All projects</a>
+          <a href="https://github.com/NoelClay" target="_blank" rel="noreferrer"
+            >GitHub ↗</a
+          >
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/main.js" defer></script>
+  </body>
+</html>

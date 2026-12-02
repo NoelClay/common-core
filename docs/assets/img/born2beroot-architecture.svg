@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="b2Title b2Desc">
+  <title id="b2Title">born2beroot architecture</title>
+  <desc id="b2Desc">A Debian 12 virtual machine runs on a host hypervisor. Inside the VM, LVM partitions, SSH, UFW, sudo policy, password policy, AppArmor, and a cron monitoring script harden the server. Bonus services run a Lighttpd, MariaDB, PHP, WordPress stack with Fail2ban.</desc>
+  <defs>
+    <marker id="b2Arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1.2; }
+    .box-blue { fill: #e8efff; stroke: #1d4ed8; stroke-width: 1.2; }
+    .box-dark { fill: #0d1526; stroke: #0d1526; }
+    .box-gold { fill: #fffbf2; stroke: #d97706; stroke-width: 1.2; }
+    .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #111827; font-weight: 700; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #667085; }
+    .sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #cbd5e1; }
+    .flow { stroke: #1d4ed8; stroke-width: 1.6; fill: none; }
+    .note { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 10px; fill: #667085; }
+    .chip { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1; }
+    .chip-text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #344054; }
+  </style>
+
+  <text x="26" y="30" style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:#667085;letter-spacing:.08em">born2beroot · Debian 12 VM hardening</text>
+
+  <!-- host -->
+  <rect class="box" x="24" y="86" width="112" height="74" rx="10"/>
+  <text x="80" y="112" text-anchor="middle" class="label">host</text>
+  <text x="80" y="130" text-anchor="middle" class="sub">VirtualBox / UTM</text>
+  <text x="80" y="145" text-anchor="middle" class="sub">hypervisor</text>
+
+  <!-- vm -->
+  <rect class="box-blue" x="172" y="62" width="292" height="228" rx="14"/>
+  <text x="318" y="88" text-anchor="middle" class="label">Debian 12 VM</text>
+  <text x="318" y="105" text-anchor="middle" class="sub">minimal server install</text>
+
+  <!-- left column chips -->
+  <rect class="chip" x="190" y="124" width="122" height="30" rx="7"/>
+  <text x="251" y="143" text-anchor="middle" class="chip-text">LVM partitions</text>
+  <rect class="chip" x="190" y="162" width="122" height="30" rx="7"/>
+  <text x="251" y="181" text-anchor="middle" class="chip-text">SSH : port / root</text>
+  <rect class="chip" x="190" y="200" width="122" height="30" rx="7"/>
+  <text x="251" y="219" text-anchor="middle" class="chip-text">UFW default deny</text>
+  <rect class="chip" x="190" y="238" width="122" height="30" rx="7"/>
+  <text x="251" y="257" text-anchor="middle" class="chip-text">sudo policy</text>
+
+  <!-- right column chips -->
+  <rect class="chip" x="324" y="124" width="122" height="30" rx="7"/>
+  <text x="385" y="143" text-anchor="middle" class="chip-text">password policy</text>
+  <rect class="chip" x="324" y="162" width="122" height="30" rx="7"/>
+  <text x="385" y="181" text-anchor="middle" class="chip-text">AppArmor</text>
+  <rect class="chip" x="324" y="200" width="122" height="30" rx="7"/>
+  <text x="385" y="219" text-anchor="middle" class="chip-text">cron monitoring</text>
+  <rect class="chip" x="324" y="238" width="122" height="30" rx="7"/>
+  <text x="385" y="257" text-anchor="middle" class="chip-text">wall broadcast</text>
+
+  <!-- bonus -->
+  <rect class="box-gold" x="500" y="96" width="116" height="166" rx="12"/>
+  <text x="558" y="122" text-anchor="middle" class="label">bonus</text>
+  <text x="558" y="140" text-anchor="middle" class="sub">LEMP stack</text>
+  <text x="558" y="162" text-anchor="middle" class="sub">Lighttpd</text>
+  <text x="558" y="179" text-anchor="middle" class="sub">MariaDB</text>
+  <text x="558" y="196" text-anchor="middle" class="sub">PHP</text>
+  <text x="558" y="213" text-anchor="middle" class="sub">WordPress</text>
+  <text x="558" y="235" text-anchor="middle" class="sub">Fail2ban</text>
+
+  <!-- arrows -->
+  <path d="M136 123 H168" class="flow" marker-end="url(#b2Arrow)"/>
+  <path d="M464 180 H496" class="flow" marker-end="url(#b2Arrow)"/>
+
+  <text x="24" y="330" class="note">목표: 최소 권한, 기본 차단(default deny), 감사 가능한 모니터링. 비밀번호·키·실제 호스트명은 공개하지 않습니다.</text>
+</svg>
