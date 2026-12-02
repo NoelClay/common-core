@@ -14,7 +14,7 @@
     .box-accent { fill: #e8efff; stroke: #1d4ed8; stroke-width: 1.2; }
     .box-dark { fill: #0d1526; stroke: #0d1526; }
     .box-label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #111827; font-weight: 700; }
-    .box-sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #667085; }
+    .box-sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; fill: #475467; }
     .box-sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #cbd5e1; }
     .flow { stroke: #1d4ed8; stroke-width: 1.6; fill: none; }
     .flow-muted { stroke: #98a2b3; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
@@ -52,7 +52,6 @@
   <!-- outfile -->
   <rect class="box" x="586" y="92" width="44" height="58" rx="8"/>
   <text x="608" y="114" text-anchor="middle" class="box-label" style="font-size:10px">outfile</text>
-  <text x="608" y="130" text-anchor="middle" class="box-sub">fd 4 · write</text>
 
   <!-- arrows -->
   <path d="M118 121 H158" class="flow" marker-end="url(#arrow)"/>

@@ -12,7 +12,7 @@
     .box-dark { fill: #0d1526; stroke: #0d1526; }
     .box-gold { fill: #fffbf2; stroke: #d97706; stroke-width: 1.2; }
     .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 11px; fill: #111827; font-weight: 700; }
-    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8px; fill: #667085; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9px; fill: #475467; }
     .sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8px; fill: #cbd5e1; }
     .flow { stroke: #1d4ed8; stroke-width: 1.5; fill: none; }
     .note { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 9.5px; fill: #667085; }

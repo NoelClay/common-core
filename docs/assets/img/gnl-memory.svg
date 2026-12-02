@@ -15,12 +15,12 @@
     .box-gold { fill: #fffbf2; stroke: #d97706; stroke-width: 1.2; }
     .box-dark { fill: #0d1526; stroke: #0d1526; }
     .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #111827; font-weight: 700; }
-    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #667085; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; fill: #475467; }
     .sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #cbd5e1; }
     .flow { stroke: #1d4ed8; stroke-width: 1.6; fill: none; }
     .flow-muted { stroke: #98a2b3; stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
     .note { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 10px; fill: #667085; }
-    .small { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 9px; fill: #98a2b3; }
+    .small { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 9.5px; fill: #667085; }
   </style>
 
   <text x="26" y="30" style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:#667085;letter-spacing:.08em">get_next_line(fd) · three memory spaces</text>

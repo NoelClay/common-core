@@ -47,7 +47,11 @@
     const items = [...document.querySelectorAll("[data-reveal]")];
     if (!items.length) return;
 
-    const reveal = (item) => item.classList.add("is-visible");
+    const pendingClass = "is-reveal-pending";
+    const reveal = (item) => {
+      item.classList.remove(pendingClass);
+      item.classList.add("is-visible");
+    };
     const revealAll = () => items.forEach(reveal);
 
     // Anchor navigation can jump past the observer's first callback. Reveal
@@ -64,7 +68,11 @@
 
     const viewport = window.innerHeight || document.documentElement.clientHeight;
     items.forEach((item) => {
-      if (item.getBoundingClientRect().top < viewport * 0.92) reveal(item);
+      // Only hide elements that start below the fold. If main.js fails before
+      // this point, nothing is hidden and the page remains fully readable.
+      if (item.getBoundingClientRect().top >= viewport * 0.92) {
+        item.classList.add(pendingClass);
+      }
     });
 
     const observer = new IntersectionObserver(
@@ -79,7 +87,7 @@
     );
 
     items.forEach((item) => {
-      if (!item.classList.contains("is-visible")) observer.observe(item);
+      if (item.classList.contains(pendingClass)) observer.observe(item);
     });
   };
 

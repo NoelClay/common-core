@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="b2Title b2Desc">
   <title id="b2Title">born2beroot architecture</title>
-  <desc id="b2Desc">A Debian 12 virtual machine runs on a host hypervisor. Inside the VM, LVM partitions, SSH, UFW, sudo policy, password policy, AppArmor, and a cron monitoring script harden the server. Bonus services run a Lighttpd, MariaDB, PHP, WordPress stack with Fail2ban.</desc>
+  <desc id="b2Desc">A Debian 12 virtual machine runs on a host hypervisor. Inside the VM, LVM partitions, SSH, UFW, sudo policy, password policy, AppArmor, and a cron monitoring script harden the server. Bonus services run a Lighttpd, MariaDB, PHP, WordPress stack with Netdata monitoring.</desc>
   <defs>
     <marker id="b2Arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
       <path d="M0,0 L8,4 L0,8 Z" fill="#1d4ed8"/>
@@ -12,12 +12,12 @@
     .box-dark { fill: #0d1526; stroke: #0d1526; }
     .box-gold { fill: #fffbf2; stroke: #d97706; stroke-width: 1.2; }
     .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #111827; font-weight: 700; }
-    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #667085; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; fill: #475467; }
     .sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #cbd5e1; }
     .flow { stroke: #1d4ed8; stroke-width: 1.6; fill: none; }
     .note { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 10px; fill: #667085; }
     .chip { fill: #ffffff; stroke: #d0d5dd; stroke-width: 1; }
-    .chip-text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #344054; }
+    .chip-text { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; fill: #344054; }
   </style>
 
   <text x="26" y="30" style="font-family:'JetBrains Mono',monospace;font-size:10px;fill:#667085;letter-spacing:.08em">born2beroot · Debian 12 VM hardening</text>
@@ -61,7 +61,7 @@
   <text x="558" y="179" text-anchor="middle" class="sub">MariaDB</text>
   <text x="558" y="196" text-anchor="middle" class="sub">PHP</text>
   <text x="558" y="213" text-anchor="middle" class="sub">WordPress</text>
-  <text x="558" y="235" text-anchor="middle" class="sub">Fail2ban</text>
+  <text x="558" y="235" text-anchor="middle" class="sub">Netdata</text>
 
   <!-- arrows -->
   <path d="M136 123 H168" class="flow" marker-end="url(#b2Arrow)"/>

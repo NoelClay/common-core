@@ -7,6 +7,8 @@
     <meta name="description" content="Debian 12 VM을 구축하고 LVM, SSH, UFW, sudo, monitoring, LEMP bonus로 서버를 조인 42 시스템 관리 프로젝트. 125/100." />
     <link rel="canonical" href="https://noelclay.github.io/common-core/projects/born2beroot.html" />
     <meta name="theme-color" content="#f7f6f2" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="born2beroot — 42 Common Core | Namyoung Kim" />
     <meta property="og:description" content="Debian 12 VM을 구축하고 LVM, SSH, UFW, sudo, monitoring, LEMP bonus로 서버를 조인 42 시스템 관리 프로젝트. 125/100." />
@@ -30,10 +32,6 @@
     />
 
     <link rel="stylesheet" href="../assets/css/style.css" />
-    <script>
-      document.documentElement.classList.remove("no-js");
-      document.documentElement.classList.add("js");
-    </script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -113,7 +111,7 @@
           <p>
             Debian 12 minimal 설치, LVM 파티션, SSH, UFW, sudo, 비밀번호
             정책, AppArmor, cron 모니터링을 구성했고, bonus로 Lighttpd +
-            MariaDB + PHP + WordPress + Fail2ban 스택을 올렸습니다.
+            MariaDB + PHP + WordPress + Netdata 스택을 올렸습니다.
           </p>
 
           <h2 id="built">내가 구현한 것</h2>
@@ -128,7 +126,7 @@
             </li>
             <li>
               <strong>네트워크 & 접근:</strong> SSH 포트/root 로그인 정책,
-              UFW 기본 차단, AppArmor 프로필.
+              UFW 기본 차단, AppArmor 활성 상태 확인.
             </li>
             <li>
               <strong>모니터링:</strong> <code>monitoring.sh</code>가 시스템
@@ -137,7 +135,7 @@
             </li>
             <li>
               <strong>Bonus:</strong> Lighttpd, MariaDB, PHP, WordPress,
-              Fail2ban을 설치하고 서비스로 운영.
+              Netdata를 설치하고 모니터링 서비스로 운영.
             </li>
           </ul>
 
@@ -190,7 +188,7 @@
               <strong>125 / 100</strong><span>42 평가 · 2026.06.23</span>
             </div>
             <div class="verification-card">
-              <strong>Bonus</strong><span>LEMP + WordPress + Fail2ban</span>
+              <strong>Bonus</strong><span>LEMP + WordPress + Netdata</span>
             </div>
             <div class="verification-card">
               <strong>Defense</strong><span>설정 이유를 직접 설명</span>

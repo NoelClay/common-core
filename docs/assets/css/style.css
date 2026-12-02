@@ -387,6 +387,22 @@ button {
   letter-spacing: -0.06em;
 }
 
+.hero-name {
+  margin: 20px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-name span {
+  font-family: var(--mono);
+  font-size: 0.58em;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
 .hero h1 em {
   font-family: var(--serif);
   font-style: italic;
@@ -1735,14 +1751,15 @@ button {
 /* Reveal ----------------------------------------------------------------- */
 
 .js [data-reveal] {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.55s ease, transform 0.55s ease;
+  transition: transform 0.55s ease;
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+.js [data-reveal].is-reveal-pending {
+  transform: translateY(10px);
+}
+
 .js [data-reveal].is-visible {
-  opacity: 1;
   transform: none;
 }
 
@@ -1816,6 +1833,34 @@ button {
   .header-inner.is-open .nav,
   .nav.is-open {
     display: flex;
+  }
+
+  .no-js .nav-toggle {
+    display: none;
+  }
+
+  .no-js .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .no-js .nav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding: 8px 0 12px;
+    background: transparent;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+
+  .no-js .nav a {
+    padding: 4px 0;
+  }
+
+  .no-js .nav-github {
+    margin-top: 0;
   }
 
   .nav a {
@@ -2025,8 +2070,7 @@ button {
     transition-duration: 0.001ms !important;
   }
 
-  .js [data-reveal] {
-    opacity: 1;
+  .js [data-reveal].is-reveal-pending {
     transform: none;
   }
 }

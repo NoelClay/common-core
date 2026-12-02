@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /superpowers/
 
 Sitemap: https://noelclay.github.io/common-core/sitemap.xml

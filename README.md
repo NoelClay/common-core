@@ -29,7 +29,7 @@ Scores and completion dates were verified against 42 intra on **2026-12-02**.
 
 ## Source code
 
-All project repositories are **private**. The public portfolio contains case
+All Common Core project repositories are **private**. The Piscine repository is public. The public portfolio contains case
 studies, diagrams, measured results, and selected implementation notes — not
 full subject solutions.
 
@@ -54,4 +54,4 @@ Before the Common Core, I completed the [42 Piscine](https://github.com/NoelClay
 
 ---
 
-<sub>Last updated 2026-12-02 · [Portfolio](https://noelclay.github.io/common-core/) · [GitHub](https://github.com/NoelClay)</sub>
+<sub>Last updated 2026-12-03 · [Portfolio](https://noelclay.github.io/common-core/) · [GitHub](https://github.com/NoelClay)</sub>

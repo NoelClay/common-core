@@ -5,7 +5,7 @@
     .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #667085; }
     .value { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; fill: #111827; font-weight: 600; }
     .title { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 14px; fill: #111827; font-weight: 700; }
-    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9px; fill: #98a2b3; letter-spacing: .08em; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10px; fill: #475467; letter-spacing: .08em; }
     .grid { stroke: #e4e7ec; stroke-width: 1; }
     .axis { stroke: #d0d5dd; stroke-width: 1; }
   </style>

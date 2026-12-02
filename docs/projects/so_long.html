@@ -7,6 +7,8 @@
     <meta name="description" content="MiniLibX로 만든 2D 탈출 게임. BFS 맵 검증, 32×32 XPM, 타일 직접 렌더링, 이벤트 훅, 역순 자원 해제. 100/100." />
     <link rel="canonical" href="https://noelclay.github.io/common-core/projects/so_long.html" />
     <meta name="theme-color" content="#f7f6f2" />
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="so_long — 42 Common Core | Namyoung Kim" />
     <meta property="og:description" content="MiniLibX로 만든 2D 탈출 게임. BFS 맵 검증, 32×32 XPM, 타일 직접 렌더링, 이벤트 훅, 역순 자원 해제. 100/100." />
@@ -30,10 +32,6 @@
     />
 
     <link rel="stylesheet" href="../assets/css/style.css" />
-    <script>
-      document.documentElement.classList.remove("no-js");
-      document.documentElement.classList.add("js");
-    </script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -112,10 +110,8 @@
           </p>
           <p>
             42 평가본은 <strong>32×32 XPM 텍스처</strong>와
-            <strong>타일별 직접 렌더링</strong>을 사용합니다. 초기에는 64×64
-            에셋도 실험했지만, 2026-10-31 리팩터링에서 32×32로 정리했습니다.
-            README에 적힌 단일 프레임버퍼/더블 버퍼링 설계는 최종 코드에
-            포함되어 있지 않습니다.
+            <strong>타일별 직접 렌더링</strong>을 사용합니다. 초기 64×64 실험은
+            2026-10-31 리팩터링에서 32×32로 정리했습니다.
           </p>
 
           <h2 id="built">내가 구현한 것</h2>
@@ -174,9 +170,9 @@
             <span class="decision-label">Decision 03</span>
             <h3>XPM 크기를 로드 직후 검증</h3>
             <p>
-              64×64 XPM을 32×32 타일로 그리면 메모리 범위를 벗어나거나
-              텍스처가 밀립니다. <code>mlx_xpm_file_to_image</code>가 돌려준
-              실제 크기가 <code>TILE_SIZE</code>와 다르면 즉시
+              64×64 XPM을 32×32 타일로 그리면 인접 타일과 겹치거나 잘립니다.
+              <code>mlx_xpm_file_to_image</code>가 돌려준 실제 크기가
+              <code>TILE_SIZE</code>와 다르면 즉시
               <code>mlx_destroy_image</code>로 해제하고 실패합니다.
             </p>
           </div>
@@ -250,7 +246,7 @@
           <ul>
             <li>그래픽스 프로그램도 결국 입력 검증과 자원 수명의 문제다.</li>
             <li>이벤트 콜백에서는 전역 변수 대신 명시적인 상태 구조체가 낫다.</li>
-            <li>다음 개선: 애니메이션/적 AI bonus, 그리고 64×64·framebuffer 설계를 실제로 측정해 비교.</li>
+            <li>다음 개선: 애니메이션/적 AI bonus와 렌더링 성능 측정.</li>
           </ul>
 
 

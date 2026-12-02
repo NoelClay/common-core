@@ -11,7 +11,7 @@
     .box-blue { fill: #e8efff; stroke: #1d4ed8; stroke-width: 1.2; }
     .box-dark { fill: #0d1526; stroke: #0d1526; }
     .label { font-family: "Pretendard", "Segoe UI", sans-serif; font-size: 12px; fill: #111827; font-weight: 700; }
-    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #667085; }
+    .sub { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9.5px; fill: #475467; }
     .sub-light { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 8.5px; fill: #cbd5e1; }
     .flow { stroke: #1d4ed8; stroke-width: 1.6; fill: none; }
     .chip { fill: #f8fafc; stroke: #d0d5dd; stroke-width: 1; }

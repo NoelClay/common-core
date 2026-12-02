@@ -161,6 +161,8 @@ def page(
     <meta name="description" content="{description}" />
     <link rel="canonical" href="{SITE}/projects/{slug}.html" />
     <meta name="theme-color" content="#f7f6f2" />
+    <link rel="icon" href="{prefix}favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="{title}" />
     <meta property="og:description" content="{description}" />
@@ -172,10 +174,6 @@ def page(
     <meta name="twitter:image" content="{SITE}/assets/img/og-image.png" />
 {FONTS}
     <link rel="stylesheet" href="{prefix}assets/css/style.css" />
-    <script>
-      document.documentElement.classList.remove("no-js");
-      document.documentElement.classList.add("js");
-    </script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -584,7 +582,7 @@ B2BR_ARTICLE = """
           <p>
             Debian 12 minimal 설치, LVM 파티션, SSH, UFW, sudo, 비밀번호
             정책, AppArmor, cron 모니터링을 구성했고, bonus로 Lighttpd +
-            MariaDB + PHP + WordPress + Fail2ban 스택을 올렸습니다.
+            MariaDB + PHP + WordPress + Netdata 스택을 올렸습니다.
           </p>
 
           <h2 id="built">내가 구현한 것</h2>
@@ -599,7 +597,7 @@ B2BR_ARTICLE = """
             </li>
             <li>
               <strong>네트워크 & 접근:</strong> SSH 포트/root 로그인 정책,
-              UFW 기본 차단, AppArmor 프로필.
+              UFW 기본 차단, AppArmor 활성 상태 확인.
             </li>
             <li>
               <strong>모니터링:</strong> <code>monitoring.sh</code>가 시스템
@@ -608,7 +606,7 @@ B2BR_ARTICLE = """
             </li>
             <li>
               <strong>Bonus:</strong> Lighttpd, MariaDB, PHP, WordPress,
-              Fail2ban을 설치하고 서비스로 운영.
+              Netdata를 설치하고 모니터링 서비스로 운영.
             </li>
           </ul>
 
@@ -661,7 +659,7 @@ B2BR_ARTICLE = """
               <strong>125 / 100</strong><span>42 평가 · 2026.06.23</span>
             </div>
             <div class="verification-card">
-              <strong>Bonus</strong><span>LEMP + WordPress + Fail2ban</span>
+              <strong>Bonus</strong><span>LEMP + WordPress + Netdata</span>
             </div>
             <div class="verification-card">
               <strong>Defense</strong><span>설정 이유를 직접 설명</span>
@@ -948,10 +946,8 @@ SO_LONG_ARTICLE = """
           </p>
           <p>
             42 평가본은 <strong>32×32 XPM 텍스처</strong>와
-            <strong>타일별 직접 렌더링</strong>을 사용합니다. 초기에는 64×64
-            에셋도 실험했지만, 2026-10-31 리팩터링에서 32×32로 정리했습니다.
-            README에 적힌 단일 프레임버퍼/더블 버퍼링 설계는 최종 코드에
-            포함되어 있지 않습니다.
+            <strong>타일별 직접 렌더링</strong>을 사용합니다. 초기 64×64 실험은
+            2026-10-31 리팩터링에서 32×32로 정리했습니다.
           </p>
 
           <h2 id="built">내가 구현한 것</h2>
@@ -1010,9 +1006,9 @@ SO_LONG_ARTICLE = """
             <span class="decision-label">Decision 03</span>
             <h3>XPM 크기를 로드 직후 검증</h3>
             <p>
-              64×64 XPM을 32×32 타일로 그리면 메모리 범위를 벗어나거나
-              텍스처가 밀립니다. <code>mlx_xpm_file_to_image</code>가 돌려준
-              실제 크기가 <code>TILE_SIZE</code>와 다르면 즉시
+              64×64 XPM을 32×32 타일로 그리면 인접 타일과 겹치거나 잘립니다.
+              <code>mlx_xpm_file_to_image</code>가 돌려준 실제 크기가
+              <code>TILE_SIZE</code>와 다르면 즉시
               <code>mlx_destroy_image</code>로 해제하고 실패합니다.
             </p>
           </div>
@@ -1086,7 +1082,7 @@ SO_LONG_ARTICLE = """
           <ul>
             <li>그래픽스 프로그램도 결국 입력 검증과 자원 수명의 문제다.</li>
             <li>이벤트 콜백에서는 전역 변수 대신 명시적인 상태 구조체가 낫다.</li>
-            <li>다음 개선: 애니메이션/적 AI bonus, 그리고 64×64·framebuffer 설계를 실제로 측정해 비교.</li>
+            <li>다음 개선: 애니메이션/적 AI bonus와 렌더링 성능 측정.</li>
           </ul>
 """
 
